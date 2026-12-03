@@ -146,3 +146,10 @@ export interface CgpaLookupSemesterItem {
   gpa: number;
   isReferred: boolean;
 }
+
+export interface CgpaLookupResponse {
+  message: string;
+  rollNo: string;
+  studentName: string;
+  department: string;
+}
