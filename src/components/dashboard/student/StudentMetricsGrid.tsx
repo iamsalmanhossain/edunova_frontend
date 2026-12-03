@@ -33,5 +33,42 @@ export default function StudentMetricsGrid({
       : Number(attendanceRate) || 0;
 
   let attendanceStatusText = "No records yet";
+  let attendanceDotClass = "bg-gray-400";
+  let attendanceTextColor = "text-[#5a6b62]";
+
+  if (numericRate >= 75) {
+    attendanceStatusText = "Good standing (≥75%)";
+    attendanceDotClass = "bg-emerald-500";
+    attendanceTextColor = "text-emerald-700";
+  } else if (numericRate > 0) {
+    attendanceStatusText = "Low attendance (<75%)";
+    attendanceDotClass = "bg-rose-500";
+    attendanceTextColor = "text-rose-600";
+  }
+
+  // 2. Dynamic Merit / CGPA Standing
+  const getCgpaMeta = (val: string) => {
+    const num = parseFloat(val) || 0;
+    if (num >= 3.75) return { text: "First Class / Honors", dot: "bg-[#c48b28]" };
+    if (num >= 3.0) return { text: "Good Academic Record", dot: "bg-emerald-500" };
+    if (num > 0) return { text: "Active Passing Grade", dot: "bg-teal-600" };
+    return { text: "Awaiting evaluations", dot: "bg-[#c48b28]" };
+  };
+
+  const probidhanMeta = getCgpaMeta(cgpa);
+  const academicMeta = getCgpaMeta(academicCgpa);
+
+  const cards = [
+    {
+      title: "CGPA",
+      value: cgpa,
+      unit: "/ 4.00",
+      subtitle: probidhanMeta.text,
+      subtitleColor: "text-[#5a6b62]",
+      accentDot: probidhanMeta.dot,
+      href: "/dashboard/student/cgpa",
+      icon: Award,
+      iconBg: "bg-amber-500/10 text-amber-800 border-amber-500/20",
+    },
   return null;
 }
