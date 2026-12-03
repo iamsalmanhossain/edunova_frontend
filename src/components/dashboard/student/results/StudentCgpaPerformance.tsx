@@ -76,5 +76,42 @@ export default function StudentCgpaPerformance({ user }: StudentCgpaPerformanceP
   }, []);
 
   const loadPerformance = useCallback(
+    async (opts?: { simGpa?: number; previewId?: string; silent?: boolean }) => {
+      try {
+        if (!opts?.silent) setLoading(true);
+        const res = await probidhanService.getStudentPerformance({
+          simulated8thGpa: opts?.simGpa ?? debouncedSimGpa,
+          probidhanId: (opts?.previewId ?? previewProbidhanId) || undefined,
+        });
+        setPerformance(res);
+      } catch (err: unknown) {
+        const msg =
+          err instanceof Error ? err.message : "Failed to load CGPA performance";
+        appToast.error(msg, "Performance Error");
+      } finally {
+        setLoading(false);
+      }
+    },
+    [debouncedSimGpa, previewProbidhanId]
+  );
+
+  useEffect(() => {
+    loadProbidhans();
+  }, [loadProbidhans]);
+
+  useEffect(() => {
+    loadPerformance({ silent: Boolean(performance) });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedSimGpa, previewProbidhanId]);
+
+  const activeProbidhanObj = useMemo(() => {
+    const targetId = previewProbidhanId || performance?.probidhan?.id;
+    return probidhans.find((p) => p.id === targetId) || null;
+  }, [probidhans, previewProbidhanId, performance?.probidhan?.id]);
+
+  const handleSelectActiveProbidhan = async (probidhanId: string) => {
+    if (!probidhanId) return;
+    try {
+      setSavingProbidhan(true);
   return null;
 }
