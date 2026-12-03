@@ -28,6 +28,42 @@ export default function RegulationPrioritiesTable({
               <tr className="border-b border-[#e2e8e4] text-[#5a6b62] font-semibold">
                 <th className="py-2 sm:py-2.5 px-2 sm:px-3">Semester</th>
                 {probidhans.map((p) => (
+                  <th key={p.id} className="py-2 sm:py-2.5 px-2 sm:px-3">
+                    {p.name}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#eef3f0] text-[#0f1f17]">
+              {ORDINAL_SEMESTERS.map((label, idx) => {
+                const semKey = String(idx + 1);
+                return (
+                  <tr key={semKey} className="hover:bg-[#fafcfb]">
+                    <td className="py-2 sm:py-2.5 px-2 sm:px-3 font-medium">{label}</td>
+                    {probidhans.map((p) => (
+                      <td key={p.id} className="py-2 sm:py-2.5 px-2 sm:px-3">
+                        {p.semesterWeights?.[semKey] ?? 0}%
+                      </td>
+                    ))}
+                  </tr>
+                );
+              })}
+              <tr className="border-t border-[#e2e8e4] font-black bg-[#f8faf9]">
+                <td className="py-2.5 sm:py-3 px-2 sm:px-3">Total</td>
+                {probidhans.map((p) => {
+                  const total = Object.values(p.semesterWeights || {}).reduce(
+                    (sum, w) => sum + Number(w || 0),
+                    0
+                  );
+                  return (
+                    <td key={p.id} className="py-2.5 sm:py-3 px-2 sm:px-3">
+                      {total}%
+                    </td>
+                  );
+                })}
+              </tr>
+            </tbody>
+          </table>
         </div>
       </CardContent>
     </Card>
