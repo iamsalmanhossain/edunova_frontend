@@ -123,4 +123,32 @@ export const probidhanService = {
     return res.data;
   },
 
+  // =========================================================================
+  // 2. Student Dashboard Probidhan & Performance APIs
+  // =========================================================================
+
+  /**
+   * Get student's CGPA performance overview, optional 8th-semester simulation & Probidhan preview
+   */
+  async getStudentPerformance(params?: {
+    simulated8thGpa?: number;
+    probidhanId?: string;
+  }): Promise<StudentPerformanceResponse> {
+    const query = new URLSearchParams();
+    if (params?.simulated8thGpa !== undefined && !Number.isNaN(params.simulated8thGpa)) {
+      query.append("simulated8thGpa", String(params.simulated8thGpa));
+    }
+    if (params?.probidhanId) {
+      query.append("probidhanId", params.probidhanId);
+    }
+    const qs = query.toString() ? `?${query.toString()}` : "";
+    const res = await apiClient.get<StudentPerformanceResponse>(
+      `/dashboard/student/results/performance${qs}`
+    );
+    if (!res.data) {
+      throw new Error("Failed to load student CGPA performance");
+    }
+    return res.data;
+  },
+
 };
