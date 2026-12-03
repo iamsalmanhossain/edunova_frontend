@@ -54,4 +54,23 @@ function writeCachedProbidhans(probidhans: Probidhan[], explicitVersion?: number
   }
 }
 
-export const probidhanService = {};
+export const probidhanService = {
+  // =========================================================================
+  // 1. Public & Stateless Calculator APIs
+  // =========================================================================
+
+  /**
+   * Fetch all active Probidhans (Public)
+   */
+  async getActiveProbidhans(): Promise<ProbidhanListResponse> {
+    const res = await apiClient.get<ProbidhanListResponse>("/probidhan", {
+      skipAuth: true,
+    });
+    const data = res.data || { message: "Active Probidhans retrieved", probidhans: [] };
+    if (Array.isArray(data.probidhans)) {
+      writeCachedProbidhans(data.probidhans);
+    }
+    return data;
+  },
+
+};
