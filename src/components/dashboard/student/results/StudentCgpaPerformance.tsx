@@ -113,5 +113,45 @@ export default function StudentCgpaPerformance({ user }: StudentCgpaPerformanceP
     if (!probidhanId) return;
     try {
       setSavingProbidhan(true);
+      const res = await probidhanService.selectStudentProbidhan({
+        probidhanId,
+        simulated8thGpa: debouncedSimGpa,
+      });
+      setPreviewProbidhanId("");
+      setPerformance((prev) =>
+        prev
+          ? {
+              ...prev,
+              ...res,
+            }
+          : null
+      );
+      await loadPerformance({ simGpa: debouncedSimGpa, previewId: "", silent: true });
+      appToast.success(res.message || "Probidhan updated successfully", "Probidhan Saved");
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Failed to update Probidhan";
+      appToast.error(msg, "Update Failed");
+    } finally {
+      setSavingProbidhan(false);
+    }
+  };
+
+  const handleRefreshAll = async () => {
+    setIsRefreshing(true);
+    await Promise.all([
+      loadProbidhans(),
+      loadPerformance({ simGpa: debouncedSimGpa, previewId: previewProbidhanId, silent: true }),
+    ]);
+    setIsRefreshing(false);
+  };
+
+  const openSemesterModal = (semester: number, existing?: CgpaBreakdownItem) => {
+    setEditingSemester(semester);
+    setGpaInput(existing && !existing.isSimulated ? existing.gpa.toFixed(2) : "");
+    setIsReferredInput(existing ? existing.isReferred : false);
+  };
+
+  const handleSaveSemesterGpa = async (e: React.FormEvent) => {
+    e.preventDefault();
   return null;
 }
