@@ -73,4 +73,15 @@ export const probidhanService = {
     return data;
   },
 
+  /**
+   * Check whether localStorage Probidhan cache is up to date (Public)
+   */
+  async syncProbidhans(clientVersion: number): Promise<ProbidhanSyncResponse> {
+    const res = await apiClient.get<ProbidhanSyncResponse>(
+      `/probidhan/sync?version=${encodeURIComponent(clientVersion)}`,
+      { skipAuth: true }
+    );
+    return res.data || { upToDate: false };
+  },
+
 };
