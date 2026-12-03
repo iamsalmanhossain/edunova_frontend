@@ -96,5 +96,37 @@ export default function AdminProbidhanManager({ user: _user }: AdminProbidhanMan
   };
 
   const openEditModal = (item: Probidhan) => {
+    setEditingItem(item);
+    setNameInput(item.name);
+    setIsActiveInput(item.isActive);
+    const normalized: SemesterWeights = {};
+    for (let s = 1; s <= 8; s++) {
+      normalized[String(s)] = Number(item.semesterWeights?.[String(s)] ?? 0);
+    }
+    setWeightsInput(normalized);
+    setIsModalOpen(true);
+  };
+
+  const handleWeightChange = (semKey: string, rawVal: string) => {
+    const parsed = rawVal === "" ? 0 : Number(rawVal);
+    setWeightsInput((prev) => ({
+      ...prev,
+      [semKey]: Number.isNaN(parsed) ? 0 : Math.max(0, Math.min(100, parsed)),
+    }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!nameInput.trim()) {
+      appToast.warning("Please enter a Probidhan name (e.g. 2022).", "Validation Error");
+      return;
+    }
+    if (!isSumValid) {
+      appToast.warning(
+        `Total semester weights must equal exactly 100% (currently ${weightSum}%).`,
+        "Invalid Weightage Sum"
+      );
+      return;
+    }
   return null;
 }
