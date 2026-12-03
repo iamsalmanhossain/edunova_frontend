@@ -123,5 +123,50 @@ export default function StudentMetricsGrid({
         return (
           <Link
             key={index}
-  return null;
+            href={item.href}
+            className="group block focus:outline-none"
+          >
+            <Card className="h-full border-[#e2e8e4] bg-white hover:border-[#0a4b32]/40 hover:shadow-md transition-all duration-200 cursor-pointer active:scale-[0.98] rounded-2xl overflow-hidden min-h-[110px] sm:min-h-[120px]">
+              <CardContent className="p-3 sm:p-4 lg:p-5 flex flex-col justify-between h-full">
+                {/* Card Top: Icon & Micro Chevron */}
+                <div className="flex items-center justify-between gap-1.5">
+                  <div
+                    className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 border ${item.iconBg} transition-transform group-hover:scale-105`}
+                  >
+                    <IconComponent className="w-4 h-4 sm:w-5 sm:h-5" />
+                  </div>
+                  <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#718077] opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0" />
+                </div>
+
+                {/* Card Middle: Values & Title */}
+                <div className="mt-2.5 sm:mt-3">
+                  <p className="text-[11px] sm:text-xs font-semibold text-[#5a6b62] truncate">
+                    {item.title}
+                  </p>
+                  <div className="flex items-baseline gap-1 mt-0.5">
+                    <span className="text-lg sm:text-2xl font-black text-[#0f1f17] tracking-tight group-hover:text-[#0a4b32] transition-colors truncate">
+                      {item.value}
+                    </span>
+                    {item.unit && (
+                      <span className="text-[10px] sm:text-xs text-[#5a6b62] font-semibold shrink-0">
+                        {item.unit}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Card Bottom: Subtitle with Status Dot */}
+                <div className="mt-2 pt-2 border-t border-[#f0f4f1] flex items-center gap-1.5 min-w-0">
+                  <span className={`w-1.5 h-1.5 rounded-full ${item.accentDot} shrink-0`} />
+                  <p className={`text-[10px] sm:text-[11px] font-medium truncate ${item.subtitleColor}`}>
+                    {item.subtitle}
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
+        );
+      })}
+    </div>
+  );
 }
