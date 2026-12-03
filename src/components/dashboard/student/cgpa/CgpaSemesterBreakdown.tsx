@@ -140,6 +140,72 @@ export default function CgpaSemesterBreakdown({
             </tbody>
           </table>
         </div>
+
+        {/* Mobile Card List */}
+        <div className="md:hidden divide-y divide-[#eef3f0]">
+          {rows.map(({ semester, weight, item, hasSubmittedRecord }) => (
+            <div key={semester} className="p-3.5 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-black text-[#0f1f17]">Semester {semester}</span>
+                  <span className="text-[11px] font-bold text-[#5a6b62] bg-[#f4f7f5] px-2 py-0.5 rounded-md">
+                    {weight}% weight
+                  </span>
+                </div>
+                <StatusBadge item={item} compact />
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 text-xs bg-[#f9fbfa] p-2.5 rounded-xl border border-[#eef3f0]">
+                <div>
+                  <span className="text-[10px] text-[#5a6b62] block">GPA</span>
+                  <span className="font-black text-[#0f1f17]">
+                    {item ? item.gpa.toFixed(2) : "—"}
+                  </span>
+                </div>
+                <div>
+                  <span className="text-[10px] text-[#5a6b62] block">Weighted Points</span>
+                  <span className="font-bold text-[#0a4b32]">
+                    {item ? item.weightedPoints.toFixed(3) : "—"}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => onEditSemester(semester, item)}
+                  className="h-9 px-3 rounded-xl text-xs font-semibold cursor-pointer gap-1 flex-1"
+                >
+                  {hasSubmittedRecord ? (
+                    <>
+                      <Pencil className="w-3.5 h-3.5" /> Edit GPA
+                    </>
+                  ) : (
+                    <>
+                      <Plus className="w-3.5 h-3.5" /> Add GPA
+                    </>
+                  )}
+                </Button>
+                {hasSubmittedRecord && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={deletingSemester === semester}
+                    onClick={() => onDeleteSemester(semester)}
+                    className="h-9 px-3 rounded-xl text-xs text-rose-600 border-rose-200 hover:bg-rose-50 cursor-pointer"
+                  >
+                    {deletingSemester === semester ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <Trash2 className="w-3.5 h-3.5" />
+                    )}
+                  </Button>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
       </CardContent>
     </Card>
   );
