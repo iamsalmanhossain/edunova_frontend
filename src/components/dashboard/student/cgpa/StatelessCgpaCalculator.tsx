@@ -60,5 +60,55 @@ export default function StatelessCgpaCalculator() {
   }, []);
 
   const selectedProbidhan = useMemo(
+    () => probidhans.find((p) => p.id === selectedProbidhanId) || null,
+    [probidhans, selectedProbidhanId]
+  );
+
+  const localCgpa = useMemo(() => {
+    if (!selectedProbidhan) return 0;
+    let total = 0;
+    for (let sem = 1; sem <= 8; sem++) {
+      const gpa = parseFloat(semesterGpas[sem] || "0");
+      const weight = Number(selectedProbidhan.semesterWeights?.[String(sem)] ?? 0);
+      if (!Number.isNaN(gpa) && gpa >= 0 && gpa <= 4) {
+        total += (gpa * weight) / 100;
+      }
+    }
+    return total;
+  }, [semesterGpas, selectedProbidhan]);
+
+  useEffect(() => {
+    if (!selectedProbidhanId) return;
+    const semesters: Array<{ semester: number; gpa: number }> = [];
+    for (let sem = 1; sem <= 8; sem++) {
+      const val = parseFloat(semesterGpas[sem] || "");
+      if (!Number.isNaN(val) && val >= 0 && val <= 4) {
+        semesters.push({ semester: sem, gpa: Number(val.toFixed(2)) });
+      }
+    }
+    if (semesters.length === 0) {
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      probidhanService
+        .calculateStatelessCgpa({ probidhanId: selectedProbidhanId, semesters })
+        .then((res) => {
+          const sum = res.breakdown.reduce(
+            (acc, item) => acc + (Number(item.gpa) * Number(item.weight)) / 100,
+            0
+          );
+          setApiCgpa(sum);
+        })
+        .catch(() => {
+          setApiCgpa(null);
+        });
+    }, 250);
+
+    return () => clearTimeout(timer);
+  }, [selectedProbidhanId, semesterGpas]);
+
+  const hasAnyInput = useMemo(
+    () => Object.values(semesterGpas).some((v) => v.trim() !== ""),
   return null;
 }
