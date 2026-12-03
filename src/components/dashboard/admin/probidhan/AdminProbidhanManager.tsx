@@ -572,6 +572,73 @@ export default function AdminProbidhanManager({ user: _user }: AdminProbidhanMan
                           value={weightsInput[semKey] ?? 0}
                           onChange={(e) => handleWeightChange(semKey, e.target.value)}
                           className="h-9 rounded-xl text-center font-bold text-xs"
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Live Sum = 100% Progress & Validation Bar */}
+              <div className="p-3.5 rounded-2xl border border-[#e2e8e4] bg-[#f8faf9] space-y-2">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-bold text-[#0f1f17] flex items-center gap-1.5">
+                    {isSumValid ? (
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    ) : (
+                      <AlertCircle className="w-4 h-4 text-rose-600" />
+                    )}
+                    Total Weightage Sum
+                  </span>
+                  <span
+                    className={`font-black ${
+                      isSumValid ? "text-emerald-700" : "text-rose-600"
+                    }`}
+                  >
+                    {weightSum}% / 100%
+                  </span>
+                </div>
+
+                <div className="w-full h-2.5 bg-gray-200 rounded-full overflow-hidden">
+                  <div
+                    className={`h-full transition-all duration-200 ${
+                      isSumValid
+                        ? "bg-emerald-600"
+                        : weightSum > 100
+                        ? "bg-rose-500"
+                        : "bg-amber-500"
+                    }`}
+                    style={{ width: `${Math.min(100, Math.max(0, weightSum))}%` }}
+                  />
+                </div>
+
+                {!isSumValid && (
+                  <p className="text-[11px] text-rose-600 font-medium">
+                    Sum must equal exactly 100% to save ({weightSum > 100 ? `${weightSum - 100}% over` : `${100 - weightSum}% remaining`}).
+                  </p>
+                )}
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setIsModalOpen(false)}
+                  disabled={saving}
+                  className="rounded-xl text-xs font-semibold cursor-pointer"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  type="submit"
+                  disabled={saving || !isSumValid || !nameInput.trim()}
+                  className="rounded-xl bg-[#0a4b32] hover:bg-[#073825] text-white text-xs font-bold cursor-pointer gap-1.5 disabled:opacity-50"
+                >
+                  {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                  {editingItem ? "Save Changes" : "Create Probidhan"}
+                </Button>
+              </div>
+            </form>
           </div>
         </div>
       )}
