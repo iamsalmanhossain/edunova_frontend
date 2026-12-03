@@ -108,4 +108,19 @@ export const probidhanService = {
     return fresh.probidhans || [];
   },
 
+  /**
+   * Standalone stateless CGPA calculator (Public)
+   */
+  async calculateStatelessCgpa(
+    payload: CalculateCgpaPayload
+  ): Promise<CgpaCalculationResult> {
+    const res = await apiClient.post<CgpaCalculationResult>("/cgpa/calculate", payload, {
+      skipAuth: true,
+    });
+    if (!res.data) {
+      throw new Error("Failed to calculate CGPA");
+    }
+    return res.data;
+  },
+
 };
