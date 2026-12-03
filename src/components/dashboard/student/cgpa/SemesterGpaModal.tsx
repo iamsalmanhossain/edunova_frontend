@@ -74,6 +74,39 @@ export default function SemesterGpaModal({
           </div>
 
           <label className="flex items-center gap-2.5 p-3 rounded-xl border border-[#e2e8e4] bg-[#f8faf9] cursor-pointer">
+            <input
+              type="checkbox"
+              checked={isReferredInput}
+              onChange={(e) => onChangeReferred(e.target.checked)}
+              className="w-4 h-4 accent-[#0a4b32] rounded"
+            />
+            <div className="text-xs">
+              <span className="font-bold text-[#0f1f17] block">Mark as Referred</span>
+              <span className="text-[#5a6b62] text-[11px]">
+                Check this if you have a referred subject in this semester.
+              </span>
+            </div>
+          </label>
+
+          <div className="flex items-center justify-end gap-2 pt-2">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={onClose}
+              disabled={saving}
+              className="rounded-xl text-xs font-semibold cursor-pointer"
+            >
+              Cancel
+            </Button>
+            <Button
+              type="submit"
+              disabled={saving}
+              className="rounded-xl bg-[#0a4b32] hover:bg-[#073825] text-white text-xs font-bold cursor-pointer gap-1.5"
+            >
+              {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+              Save Semester GPA
+            </Button>
+          </div>
         </form>
       </div>
     </div>
