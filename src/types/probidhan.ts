@@ -152,4 +152,9 @@ export interface CgpaLookupResponse {
   rollNo: string;
   studentName: string;
   department: string;
+  probidhan: {
+    id: string;
+    name: string;
+  } | null;
+  semesters: CgpaLookupSemesterItem[];
 }
