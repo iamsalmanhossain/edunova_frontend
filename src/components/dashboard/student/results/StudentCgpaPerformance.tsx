@@ -98,5 +98,65 @@ export default function StudentCgpaPerformance({ user }: StudentCgpaPerformanceP
     return probidhans.find((p) => p.id === targetId) || null;
   }, [probidhans, previewProbidhanId, performance?.probidhan?.id]);
 
+  const resolveStudentDepartmentId = useCallback(async (): Promise<string> => {
+    const directId =
+      resolvedDepartmentId ||
+      user.studentProfile?.department?.id ||
+      user.departmentId ||
+      performance?.student?.departmentId ||
+      performance?.results?.[0]?.departmentId;
+
+    if (directId) {
+      setResolvedDepartmentId(directId);
+      return directId;
+    }
+
+    try {
+      const profile = await userService.getProfile();
+      const profileDeptId = profile?.studentProfile?.department?.id;
+      if (profileDeptId) {
+        setResolvedDepartmentId(profileDeptId);
+        return profileDeptId;
+      }
+    } catch {
+      // Fall through to department lookup by code/name
+    }
+
+    const deptHint =
+      performance?.student?.department ||
+      user.studentProfile?.department?.code ||
+      user.studentProfile?.department?.name;
+
+    if (deptHint) {
+      try {
+        const depts = await departmentService.getDepartments();
+        const normalized = deptHint.trim().toLowerCase();
+        const match = depts.find(
+          (d) =>
+            d.id === deptHint ||
+            d.code?.toLowerCase() === normalized ||
+            d.name?.toLowerCase() === normalized
+        );
+        if (match?.id) {
+          setResolvedDepartmentId(match.id);
+          return match.id;
+        }
+      } catch {
+        // Ignore lookup failure
+      }
+    }
+
+    return "";
+  }, [
+    resolvedDepartmentId,
+    user.studentProfile?.department?.id,
+    user.studentProfile?.department?.code,
+    user.studentProfile?.department?.name,
+    user.departmentId,
+    performance?.student?.departmentId,
+    performance?.student?.department,
+    performance?.results,
+  ]);
+
   return null;
 }
