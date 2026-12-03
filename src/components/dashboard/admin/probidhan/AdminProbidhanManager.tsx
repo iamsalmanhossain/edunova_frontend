@@ -69,8 +69,24 @@ export default function AdminProbidhanManager({}: AdminProbidhanManagerProps) {
   }, []);
 
   useEffect(() => {
-    loadProbidhans();
-  }, [loadProbidhans]);
+    let active = true;
+    probidhanService
+      .adminGetAllProbidhans()
+      .then((res) => {
+        if (active) setProbidhans(res.probidhans || []);
+      })
+      .catch((err: unknown) => {
+        if (!active) return;
+        const msg = err instanceof Error ? err.message : "Failed to load Probidhans";
+        appToast.error(msg, "Load Failed");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleRefresh = async () => {
     setIsRefreshing(true);
