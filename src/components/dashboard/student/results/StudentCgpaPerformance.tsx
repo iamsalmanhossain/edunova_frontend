@@ -386,6 +386,128 @@ export default function StudentCgpaPerformance({ user }: StudentCgpaPerformanceP
                 Actual CGPA
               </span>
               <span className="p-1.5 rounded-lg bg-[#0a4b32]/10 text-[#0a4b32]">
+                <Award className="w-4 h-4" />
+              </span>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-black text-[#0f1f17]">
+                {(performance?.actualCgpa ?? 0).toFixed(2)}
+              </span>
+              <span className="text-xs font-semibold text-[#5a6b62]">/ 4.00</span>
+            </div>
+            <p className="text-[11px] text-[#5a6b62]">
+              Completed Weight:{" "}
+              <span className="font-bold text-[#0a4b32]">
+                {performance?.totalSubmittedWeight ?? 0}%
+              </span>{" "}
+              ({performance?.analytics?.totalCompletedSemesters ?? 0} semesters)
+            </p>
+          </CardContent>
+        </Card>
+
+        {/* Projected Final CGPA */}
+        <Card className="border-[#c48b28]/30 rounded-2xl shadow-xs bg-gradient-to-br from-amber-50/50 to-white">
+          <CardContent className="p-4 sm:p-5 space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#8a5d14]">
+                Projected Final CGPA
+              </span>
+              <span className="p-1.5 rounded-lg bg-[#c48b28]/15 text-[#c48b28]">
+                <Sparkles className="w-4 h-4" />
+              </span>
+            </div>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-3xl font-black text-[#0f1f17]">
+                {(performance?.projectedCgpa ?? 0).toFixed(2)}
+              </span>
+              <span className="text-xs font-semibold text-[#5a6b62]">/ 4.00</span>
+            </div>
+            <p className="text-[11px] text-[#5a6b62]">
+              {performance?.is8thSemesterSimulated ? (
+                <>
+                  Simulating 8th Sem at{" "}
+                  <span className="font-bold text-[#8a5d14]">
+                    {(performance?.projected8thGpaUsed ?? simulated8thGpa).toFixed(2)}
+                  </span>{" "}
+                  ({performance?.totalProjectedWeight ?? 0}% weight)
+                </>
+              ) : (
+                <>All submitted weights included ({performance?.totalProjectedWeight ?? 0}%)</>
+              )}
+            </p>
+          </CardContent>
+        </Card>
+
+        {/* Trend & Extremes */}
+        <Card className="border-[#e2e8e4] rounded-2xl shadow-xs bg-white">
+          <CardContent className="p-4 sm:p-5 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#5a6b62]">
+                GPA Trend
+              </span>
+              <span
+                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold border capitalize ${trendColor}`}
+              >
+                <TrendIcon className="w-3 h-3" />
+                {trend}
+              </span>
+            </div>
+            <div className="text-xs text-[#0f1f17] space-y-1">
+              <div className="flex items-center justify-between">
+                <span className="text-[#5a6b62]">Highest:</span>
+                <span className="font-bold text-emerald-700">
+                  {performance?.analytics?.highestSemester
+                    ? `Sem ${performance.analytics.highestSemester.semester} (${performance.analytics.highestSemester.gpa.toFixed(2)})`
+                    : "—"}
+                </span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-[#5a6b62]">Lowest:</span>
+                <span className="font-bold text-amber-700">
+                  {performance?.analytics?.lowestSemester
+                    ? `Sem ${performance.analytics.lowestSemester.semester} (${performance.analytics.lowestSemester.gpa.toFixed(2)})`
+                    : "—"}
+                </span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Referred Summary */}
+        <Card className="border-[#e2e8e4] rounded-2xl shadow-xs bg-white">
+          <CardContent className="p-4 sm:p-5 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#5a6b62]">
+                Referred Summary
+              </span>
+              {performance?.analytics?.referredSummary?.hasReferred ? (
+                <span className="p-1.5 rounded-lg bg-rose-50 text-rose-600">
+                  <AlertTriangle className="w-4 h-4" />
+                </span>
+              ) : (
+                <span className="p-1.5 rounded-lg bg-emerald-50 text-emerald-600">
+                  <CheckCircle2 className="w-4 h-4" />
+                </span>
+              )}
+            </div>
+            {performance?.analytics?.referredSummary?.hasReferred ? (
+              <div className="space-y-1">
+                <p className="text-lg font-black text-rose-600">
+                  {performance.analytics.referredSummary.totalReferred} Referred
+                </p>
+                <p className="text-[11px] text-[#5a6b62]">
+                  Semesters:{" "}
+                  <span className="font-bold text-[#0f1f17]">
+                    {performance.analytics.referredSummary.referredSemesters
+                      .map((s) => `Sem ${s}`)
+                      .join(", ")}
+                  </span>
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-1">
+                <p className="text-lg font-black text-emerald-700">All Clear</p>
+                <p className="text-[11px] text-[#5a6b62]">No referred semesters recorded</p>
     </div>
   );
 }
