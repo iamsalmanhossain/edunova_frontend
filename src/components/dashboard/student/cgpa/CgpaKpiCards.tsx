@@ -120,6 +120,41 @@ export default function CgpaKpiCards({
           )}
         </CardContent>
       </Card>
+
+      {/* Trend & Extremes (Full width on mobile/tablet, 1/3 on desktop) */}
+      <Card className="col-span-2 lg:col-span-1 border-[#e2e8e4] rounded-2xl shadow-xs bg-white">
+        <CardContent className="p-3.5 sm:p-5 space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#5a6b62]">
+              GPA Trend
+            </span>
+            <span
+              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold border capitalize ${trendColor}`}
+            >
+              <TrendIcon className="w-3 h-3" />
+              {trend}
+            </span>
+          </div>
+          <div className="text-xs text-[#0f1f17] space-y-1">
+            <div className="flex items-center justify-between">
+              <span className="text-[#5a6b62]">Highest:</span>
+              <span className="font-bold text-emerald-700">
+                {performance?.analytics?.highestSemester
+                  ? `Sem ${performance.analytics.highestSemester.semester} (${performance.analytics.highestSemester.gpa.toFixed(2)})`
+                  : "—"}
+              </span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-[#5a6b62]">Lowest:</span>
+              <span className="font-bold text-amber-700">
+                {performance?.analytics?.lowestSemester
+                  ? `Sem ${performance.analytics.lowestSemester.semester} (${performance.analytics.lowestSemester.gpa.toFixed(2)})`
+                  : "—"}
+              </span>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
