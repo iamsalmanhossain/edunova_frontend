@@ -105,3 +105,21 @@ export interface SelectStudentProbidhanPayload {
 export interface SelectStudentProbidhanResponse extends CgpaCalculationResult {
   message: string;
 }
+
+export interface UpsertStudentSemesterGpaPayload {
+  departmentId: string;
+  probidhanId?: string;
+  semester: number;
+  gpa: number;
+  isReferred?: boolean;
+}
+
+export interface UpsertStudentSemesterGpaResponse extends CgpaCalculationResult {
+  message: string;
+  result: StudentSemesterGpaRecord;
+}
+
+export interface DeleteStudentSemesterGpaResponse {
+  message: string;
+  semester: number;
+}
