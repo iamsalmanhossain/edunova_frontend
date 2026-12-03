@@ -208,5 +208,55 @@ export default function StudentCgpaPerformance({ user }: StudentCgpaPerformanceP
     if (!confirmed) return;
 
     try {
+      setDeletingSemester(semester);
+      const res = await probidhanService.deleteStudentSemesterGpa(semester);
+      await loadPerformance({ simGpa: debouncedSimGpa, previewId: previewProbidhanId, silent: true });
+      appToast.success(res.message || `Semester ${semester} GPA removed`, "GPA Removed");
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Failed to remove semester GPA";
+      appToast.error(msg, "Delete Failed");
+    } finally {
+      setDeletingSemester(null);
+    }
+  };
+
+  // Build 1–8 semester rows merging breakdown & active Probidhan weights
+  const semesterRows = useMemo(() => {
+    const breakdownMap = new Map<number, CgpaBreakdownItem>();
+    for (const item of performance?.breakdown || []) {
+      breakdownMap.set(item.semester, item);
+    }
+    const resultSemesters = new Set(
+      (performance?.results || []).map((r) => r.semester)
+    );
+
+    return Array.from({ length: 8 }, (_, idx) => {
+      const sem = idx + 1;
+      const item = breakdownMap.get(sem);
+      const weightFromProbidhan = activeProbidhanObj?.semesterWeights?.[String(sem)];
+      const weight = item?.weight ?? weightFromProbidhan ?? 0;
+      const hasSubmittedRecord = resultSemesters.has(sem) || Boolean(item && !item.isSimulated);
+
+      return {
+        semester: sem,
+        weight,
+        item,
+        hasSubmittedRecord,
+      };
+    });
+  }, [performance, activeProbidhanObj]);
+
+  if (loading && !performance) {
+    return (
+      <div className="space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Skeleton key={i} className="h-28 rounded-2xl" />
+          ))}
+        </div>
+        <Skeleton className="h-36 rounded-2xl" />
+        <Skeleton className="h-80 rounded-2xl" />
+      </div>
+    );
   return null;
 }
