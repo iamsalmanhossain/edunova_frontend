@@ -660,8 +660,190 @@ export default function StudentCgpaPerformance({ user }: StudentCgpaPerformanceP
                               <Trash2 className="w-3 h-3" />
                             )}
                           </Button>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile Card List */}
+          <div className="md:hidden divide-y divide-[#eef3f0]">
+            {semesterRows.map(({ semester, weight, item, hasSubmittedRecord }) => (
+              <div key={semester} className="p-4 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-black text-[#0f1f17]">
+                      Semester {semester}
+                    </span>
+                    <span className="text-[11px] font-bold text-[#5a6b62] bg-[#f4f7f5] px-2 py-0.5 rounded-md">
+                      {weight}% weight
+                    </span>
+                  </div>
+                  {!item ? (
+                    <Badge variant="outline" className="text-[#5a6b62] border-[#dce3df] text-[10px]">
+                      Pending
+                    </Badge>
+                  ) : item.isSimulated ? (
+                    <Badge className="bg-amber-100 text-amber-800 border-amber-200 text-[10px]">
+                      Simulated
+                    </Badge>
+                  ) : item.isReferred ? (
+                    <Badge className="bg-rose-100 text-rose-700 border-rose-200 text-[10px]">
+                      Referred
+                    </Badge>
+                  ) : (
+                    <Badge className="bg-emerald-100 text-emerald-800 border-emerald-200 text-[10px]">
+                      Passed
+                    </Badge>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 text-xs bg-[#f9fbfa] p-2.5 rounded-xl border border-[#eef3f0]">
+                  <div>
+                    <span className="text-[10px] text-[#5a6b62] block">GPA</span>
+                    <span className="font-black text-[#0f1f17]">
+                      {item ? item.gpa.toFixed(2) : "—"}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-[10px] text-[#5a6b62] block">Weighted Points</span>
+                    <span className="font-bold text-[#0a4b32]">
+                      {item ? item.weightedPoints.toFixed(3) : "—"}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-end gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => openSemesterModal(semester, item)}
+                    className="h-8 px-3 rounded-xl text-xs font-semibold cursor-pointer gap-1 flex-1"
+                  >
+                    {hasSubmittedRecord ? (
+                      <>
+                        <Pencil className="w-3.5 h-3.5" /> Edit GPA
+                      </>
+                    ) : (
+                      <>
+                        <Plus className="w-3.5 h-3.5" /> Add GPA
+                      </>
+                    )}
+                  </Button>
+                  {hasSubmittedRecord && (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      disabled={deletingSemester === semester}
+                      onClick={() => handleDeleteSemesterGpa(semester)}
+                      className="h-8 px-3 rounded-xl text-xs text-rose-600 border-rose-200 hover:bg-rose-50 cursor-pointer"
+                    >
+                      {deletingSemester === semester ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      ) : (
+                        <Trash2 className="w-3.5 h-3.5" />
+                      )}
+                    </Button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
         </CardContent>
       </Card>
+
+      {/* 5. Upsert Semester GPA Modal */}
+      {editingSemester !== null && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-xs animate-in fade-in duration-150"
+          onClick={(e) => {
+            if (e.target === e.currentTarget && !savingSemesterGpa) {
+              setEditingSemester(null);
+            }
+          }}
+        >
+          <div className="bg-white rounded-3xl border border-[#dce3df] shadow-2xl w-full max-w-md p-6 space-y-5">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-base font-black text-[#0f1f17]">
+                  Semester {editingSemester} GPA
+                </h3>
+                <p className="text-xs text-[#5a6b62]">
+                  Enter your GPA (0.00 – 4.00) for Semester {editingSemester}.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setEditingSemester(null)}
+                disabled={savingSemesterGpa}
+                className="p-1.5 rounded-xl text-[#5a6b62] hover:bg-gray-100 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveSemesterGpa} className="space-y-4">
+              <div className="space-y-1.5">
+                <Label htmlFor="semester-gpa-input" className="text-xs font-bold">
+                  Semester GPA (0.00 – 4.00)
+                </Label>
+                <Input
+                  id="semester-gpa-input"
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  max="4"
+                  required
+                  placeholder="e.g. 3.65"
+                  value={gpaInput}
+                  onChange={(e) => setGpaInput(e.target.value)}
+                  className="h-10 rounded-xl"
+                />
+              </div>
+
+              <label className="flex items-center gap-2.5 p-3 rounded-xl border border-[#e2e8e4] bg-[#f8faf9] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={isReferredInput}
+                  onChange={(e) => setIsReferredInput(e.target.checked)}
+                  className="w-4 h-4 accent-[#0a4b32] rounded"
+                />
+                <div className="text-xs">
+                  <span className="font-bold text-[#0f1f17] block">
+                    Mark as Referred
+                  </span>
+                  <span className="text-[#5a6b62] text-[11px]">
+                    Check this if you have a referred subject in this semester.
+                  </span>
+                </div>
+              </label>
+
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setEditingSemester(null)}
+                  disabled={savingSemesterGpa}
+                  className="rounded-xl text-xs font-semibold cursor-pointer"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  type="submit"
+                  disabled={savingSemesterGpa}
+                  className="rounded-xl bg-[#0a4b32] hover:bg-[#073825] text-white text-xs font-bold cursor-pointer gap-1.5"
+                >
+                  {savingSemesterGpa && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                  Save Semester GPA
+                </Button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
