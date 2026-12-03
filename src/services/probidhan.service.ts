@@ -151,4 +151,20 @@ export const probidhanService = {
     return res.data;
   },
 
+  /**
+   * Persist student's selected active Probidhan
+   */
+  async selectStudentProbidhan(
+    payload: SelectStudentProbidhanPayload
+  ): Promise<SelectStudentProbidhanResponse> {
+    const res = await apiClient.patch<SelectStudentProbidhanResponse>(
+      "/dashboard/student/results/probidhan",
+      payload
+    );
+    if (!res.data) {
+      throw new Error("Failed to update Probidhan");
+    }
+    return res.data;
+  },
+
 };
