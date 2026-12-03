@@ -72,6 +72,22 @@ export default function RollLookupBar({
                 {lookupData.studentName} • Roll: {lookupData.rollNo} • {lookupData.department}
               </span>
             </Badge>
+          </div>
+        )}
+
+        {notice && (
+          <div className="flex items-center gap-2 p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-800 text-xs font-medium">
+            <Info className="w-4 h-4 shrink-0 text-sky-600" />
+            <span>{notice}</span>
+          </div>
+        )}
+
+        {error && (
+          <div className="flex items-center gap-2 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
+            <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+            <span>{error}</span>
+          </div>
+        )}
       </CardContent>
     </Card>
   );
