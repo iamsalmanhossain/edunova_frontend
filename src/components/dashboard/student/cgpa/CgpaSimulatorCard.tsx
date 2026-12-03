@@ -40,6 +40,32 @@ export default function CgpaSimulatorCard({
               type="range"
               min={0}
               max={4}
+              step={0.01}
+              value={simulated8thGpa}
+              onChange={(e) => onChangeSimulatedGpa(parseFloat(e.target.value))}
+              className="w-full accent-[#0a4b32] cursor-pointer"
+            />
+          </div>
+          <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 w-full sm:w-auto">
+            <Label htmlFor="sim-8th-gpa" className="text-xs font-semibold text-[#5a6b62]">
+              Target GPA:
+            </Label>
+            <Input
+              id="sim-8th-gpa"
+              type="number"
+              min={0}
+              max={4}
+              step={0.01}
+              value={simulated8thGpa}
+              onChange={(e) => {
+                const val = parseFloat(e.target.value);
+                if (!Number.isNaN(val)) {
+                  onChangeSimulatedGpa(Math.min(4, Math.max(0, val)));
+                }
+              }}
+              className="w-24 h-9 rounded-xl text-center font-bold text-sm"
+            />
+          </div>
         </div>
       </CardContent>
     </Card>
