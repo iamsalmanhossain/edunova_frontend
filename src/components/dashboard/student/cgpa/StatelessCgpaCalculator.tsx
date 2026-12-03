@@ -283,6 +283,44 @@ export default function StatelessCgpaCalculator() {
                     setSelectedProbidhanId(e.target.value);
                   }}
                   className="h-9 w-full sm:w-auto sm:min-w-[140px] rounded-xl border border-[#dce3df] bg-white px-3 text-xs font-bold text-[#0f1f17] focus:outline-none focus:ring-2 focus:ring-[#0a4b32]/30"
+                >
+                  {probidhans.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="flex flex-col-reverse sm:flex-row sm:items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
+              <div className="flex items-center gap-2 w-full sm:w-auto">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={handleReset}
+                  className="h-9 px-3 rounded-xl border-[#dce3df] text-xs font-semibold cursor-pointer gap-1.5 flex-1 sm:flex-initial"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  Reset
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={handleShare}
+                  className="h-9 px-3 rounded-xl border-[#dce3df] text-xs font-semibold cursor-pointer gap-1.5 flex-1 sm:flex-initial"
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                  Share
+                </Button>
+              </div>
+
+              <div className="rounded-2xl bg-[#009944] text-white px-4 py-2.5 sm:px-5 sm:py-3 shadow-md shadow-emerald-900/15 w-full sm:w-auto sm:min-w-[165px] flex sm:block items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-100 block">
+                  FINAL CGPA
+        </CardContent>
       </Card>
     </div>
   );
