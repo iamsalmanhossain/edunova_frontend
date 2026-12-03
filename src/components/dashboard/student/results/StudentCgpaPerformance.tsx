@@ -293,5 +293,99 @@ export default function StudentCgpaPerformance({ user }: StudentCgpaPerformanceP
                   Active Probidhan: {performance?.probidhan?.name || "N/A"}
                   {performance?.probidhan?.version ? ` (v${performance.probidhan.version})` : ""}
                 </span>
-  return <div />;
+                {isPreviewing && (
+                  <Badge className="bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-100 text-[11px]">
+                    <Eye className="w-3 h-3 mr-1" />
+                    Preview Mode (Not Saved)
+                  </Badge>
+                )}
+              </div>
+              <p className="text-xs text-[#5a6b62]">
+                Select your official BTEB Probidhan regulation or temporarily preview how your CGPA compares under another Probidhan.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex items-center gap-2.5">
+              {/* Persistent Active Probidhan Selector */}
+              <div className="flex flex-col gap-1">
+                <label className="text-[10px] font-bold uppercase tracking-wider text-[#5a6b62]">
+                  My Probidhan
+                </label>
+                <select
+                  value={isPreviewing ? "" : performance?.probidhan?.id || ""}
+                  disabled={savingProbidhan || probidhans.length === 0}
+                  onChange={(e) => handleSelectActiveProbidhan(e.target.value)}
+                  className="h-9 rounded-xl border border-[#dce3df] bg-white px-3 text-xs font-semibold text-[#0f1f17] focus:outline-none focus:ring-2 focus:ring-[#0a4b32]/30"
+                >
+                  <option value="" disabled>
+                    {savingProbidhan ? "Saving..." : "Select Probidhan"}
+                  </option>
+                  {probidhans.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      Probidhan {p.name} (v{p.version})
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Temporary Preview Selector */}
+              <div className="flex flex-col gap-1">
+                <label className="text-[10px] font-bold uppercase tracking-wider text-[#5a6b62]">
+                  Preview Another Probidhan
+                </label>
+                <div className="flex items-center gap-1.5">
+                  <select
+                    value={previewProbidhanId}
+                    onChange={(e) => setPreviewProbidhanId(e.target.value)}
+                    className="h-9 rounded-xl border border-[#dce3df] bg-[#f8faf9] px-3 text-xs font-semibold text-[#0f1f17] focus:outline-none focus:ring-2 focus:ring-[#c48b28]/40 flex-1"
+                  >
+                    <option value="">-- No Preview (Use Active) --</option>
+                    {probidhans.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        Compare: Probidhan {p.name}
+                      </option>
+                    ))}
+                  </select>
+                  {isPreviewing && (
+                    <Button
+                      size="sm"
+                      onClick={() => handleSelectActiveProbidhan(previewProbidhanId)}
+                      disabled={savingProbidhan}
+                      className="h-9 px-3 rounded-xl bg-[#0a4b32] hover:bg-[#073825] text-white text-xs font-bold shrink-0 cursor-pointer"
+                    >
+                      Apply
+                    </Button>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex items-end">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleRefreshAll}
+                  disabled={isRefreshing}
+                  className="h-9 px-3 rounded-xl border-[#dce3df] text-xs font-semibold cursor-pointer gap-1.5 w-full sm:w-auto"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
+                  Sync
+                </Button>
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* 2. KPI Summary Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        {/* Actual CGPA */}
+        <Card className="border-[#e2e8e4] rounded-2xl shadow-xs bg-white">
+          <CardContent className="p-4 sm:p-5 space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#5a6b62]">
+                Actual CGPA
+              </span>
+              <span className="p-1.5 rounded-lg bg-[#0a4b32]/10 text-[#0a4b32]">
+    </div>
+  );
 }
