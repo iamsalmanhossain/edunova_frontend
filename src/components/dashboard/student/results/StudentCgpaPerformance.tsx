@@ -258,5 +258,40 @@ export default function StudentCgpaPerformance({ user }: StudentCgpaPerformanceP
         <Skeleton className="h-80 rounded-2xl" />
       </div>
     );
-  return null;
+  }
+
+  const isPreviewing =
+    Boolean(previewProbidhanId) && previewProbidhanId !== performance?.probidhan?.id
+      ? false
+      : Boolean(previewProbidhanId);
+
+  const trend = performance?.analytics?.trend || "stable";
+  const TrendIcon =
+    trend === "improving"
+      ? TrendingUp
+      : trend === "declining"
+      ? TrendingDown
+      : Minus;
+
+  const trendColor =
+    trend === "improving"
+      ? "text-emerald-700 bg-emerald-50 border-emerald-200"
+      : trend === "declining"
+      ? "text-rose-700 bg-rose-50 border-rose-200"
+      : "text-slate-700 bg-slate-50 border-slate-200";
+
+  return (
+    <div className="space-y-4 sm:space-y-5">
+      {/* 1. Probidhan Selection & Preview Comparison Bar */}
+      <Card className="border-[#e2e8e4] rounded-2xl shadow-xs bg-white">
+        <CardContent className="p-4 sm:p-5">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0a4b32] bg-[#0a4b32]/10 px-2.5 py-1 rounded-lg">
+                  <BookMarked className="w-3.5 h-3.5" />
+                  Active Probidhan: {performance?.probidhan?.name || "N/A"}
+                  {performance?.probidhan?.version ? ` (v${performance.probidhan.version})` : ""}
+                </span>
+  return <div />;
 }
