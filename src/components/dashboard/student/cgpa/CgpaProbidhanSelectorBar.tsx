@@ -62,6 +62,43 @@ export default function CgpaProbidhanSelectorBar({
                 <option value="" disabled>
                   {savingProbidhan ? "Saving..." : "Select Probidhan"}
                 </option>
+                {probidhans.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    Probidhan {p.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex flex-col gap-1 w-full sm:w-auto">
+              <label className="text-[10px] font-bold uppercase tracking-wider text-[#5a6b62]">
+                Preview Another Probidhan
+              </label>
+              <div className="flex items-center gap-1.5">
+                <select
+                  value={previewProbidhanId}
+                  onChange={(e) => onSelectPreview(e.target.value)}
+                  className="h-9 w-full rounded-xl border border-[#dce3df] bg-[#f8faf9] px-3 text-xs font-semibold text-[#0f1f17] focus:outline-none focus:ring-2 focus:ring-[#c48b28]/40 flex-1"
+                >
+                  <option value="">-- No Preview (Use Active) --</option>
+                  {probidhans.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      Compare: Probidhan {p.name}
+                    </option>
+                  ))}
+                </select>
+                {isPreviewing && (
+                  <Button
+                    size="sm"
+                    onClick={() => onSelectActive(previewProbidhanId)}
+                    disabled={savingProbidhan}
+                    className="h-9 px-3 rounded-xl bg-[#0a4b32] hover:bg-[#073825] text-white text-xs font-bold shrink-0 cursor-pointer"
+                  >
+                    Apply
+                  </Button>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </CardContent>
