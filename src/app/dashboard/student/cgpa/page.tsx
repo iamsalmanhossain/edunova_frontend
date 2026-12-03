@@ -70,6 +70,12 @@ export default function StudentCgpaPage() {
         </TabsList>
 
         <TabsContent value="performance" className="mt-4">
+          <StudentCgpaPerformance user={user} />
+        </TabsContent>
+
+        <TabsContent value="calculator" className="mt-4">
+          <StatelessCgpaCalculator />
+        </TabsContent>
       </Tabs>
     </div>
   );
