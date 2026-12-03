@@ -195,4 +195,32 @@ export const probidhanService = {
     return res.data || { message: `Semester ${semester} GPA removed`, semester };
   },
 
+  // =========================================================================
+  // 3. Admin Dashboard Probidhan Management APIs
+  // =========================================================================
+
+  /**
+   * Retrieve all Probidhans (active & inactive) for Admin
+   */
+  async adminGetAllProbidhans(): Promise<ProbidhanListResponse> {
+    const res = await apiClient.get<ProbidhanListResponse>("/dashboard/admin/probidhan");
+    return res.data || { message: "Probidhans retrieved", probidhans: [] };
+  },
+
+  /**
+   * Create a new Probidhan
+   */
+  async adminCreateProbidhan(
+    payload: CreateProbidhanPayload
+  ): Promise<AdminProbidhanMutationResponse> {
+    const res = await apiClient.post<AdminProbidhanMutationResponse>(
+      "/dashboard/admin/probidhan",
+      payload
+    );
+    if (!res.data) {
+      throw new Error("Failed to create Probidhan");
+    }
+    return res.data;
+  },
+
 };
