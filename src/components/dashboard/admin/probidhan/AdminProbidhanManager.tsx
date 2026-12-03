@@ -286,6 +286,113 @@ export default function AdminProbidhanManager({ user: _user }: AdminProbidhanMan
           <CardHeader className="p-4 sm:p-5 border-b border-[#e2e8e4]">
             <CardTitle className="text-sm sm:text-base font-bold text-[#0f1f17]">
               Configured Probidhan Regulations ({probidhans.length})
+            </CardTitle>
+          </CardHeader>
+
+          <CardContent className="p-0">
+            {/* Desktop Table */}
+            <div className="hidden lg:block overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-[#f7faf8] border-b border-[#e2e8e4] text-[11px] font-bold uppercase tracking-wider text-[#5a6b62]">
+                    <th className="py-3 px-5">Probidhan</th>
+                    <th className="py-3 px-4">Version</th>
+                    <th className="py-3 px-4">Status</th>
+                    <th className="py-3 px-4">Semester Weights (1–8)</th>
+                    <th className="py-3 px-4">Updated</th>
+                    <th className="py-3 px-5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#eef3f0] text-xs">
+                  {probidhans.map((item) => (
+                    <tr key={item.id} className="hover:bg-[#fafcfb] transition-colors">
+                      <td className="py-4 px-5 font-black text-[#0f1f17] text-sm">
+                        Probidhan {item.name}
+                      </td>
+                      <td className="py-4 px-4">
+                        <Badge variant="outline" className="font-mono text-[11px] border-[#dce3df]">
+                          v{item.version}
+                        </Badge>
+                      </td>
+                      <td className="py-4 px-4">
+                        {item.isActive ? (
+                          <Badge className="bg-emerald-100 text-emerald-800 border-emerald-200 hover:bg-emerald-100">
+                            Active
+                          </Badge>
+                        ) : (
+                          <Badge className="bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-100">
+                            Inactive
+                          </Badge>
+                        )}
+                      </td>
+                      <td className="py-4 px-4">
+                        <div className="flex flex-wrap gap-1.5 max-w-md">
+                          {Array.from({ length: 8 }, (_, idx) => {
+                            const sem = String(idx + 1);
+                            const w = item.semesterWeights?.[sem] ?? 0;
+                            return (
+                              <span
+                                key={sem}
+                                className="inline-flex items-center px-2 py-0.5 rounded-md bg-[#f4f7f5] border border-[#e2e8e4] text-[11px] font-semibold text-[#0f1f17]"
+                              >
+                                S{sem}: <span className="text-[#0a4b32] ml-0.5">{w}%</span>
+                              </span>
+                            );
+                          })}
+                        </div>
+                      </td>
+                      <td className="py-4 px-4 text-[#5a6b62]">
+                        {formatUpdatedAt(item.updatedAt)}
+                      </td>
+                      <td className="py-4 px-5 text-right">
+                        <div className="inline-flex items-center gap-1.5">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            disabled={togglingId === item.id}
+                            onClick={() => handleToggleActive(item)}
+                            className="h-8 px-2.5 rounded-lg text-[11px] font-semibold cursor-pointer gap-1"
+                            title={item.isActive ? "Deactivate" : "Activate"}
+                          >
+                            {togglingId === item.id ? (
+                              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                            ) : (
+                              <Power className="w-3.5 h-3.5" />
+                            )}
+                            {item.isActive ? "Disable" : "Enable"}
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => openEditModal(item)}
+                            className="h-8 px-2.5 rounded-lg text-[11px] font-semibold cursor-pointer gap-1"
+                          >
+                            <Pencil className="w-3.5 h-3.5" /> Edit
+                          </Button>
+                          {item.isActive && (
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              disabled={deletingId === item.id}
+                              onClick={() => handleDeactivate(item)}
+                              className="h-8 px-2.5 rounded-lg text-[11px] text-rose-600 border-rose-200 hover:bg-rose-50 cursor-pointer"
+                              aria-label={`Deactivate Probidhan ${item.name}`}
+                            >
+                              {deletingId === item.id ? (
+                                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                              ) : (
+                                <Trash2 className="w-3.5 h-3.5" />
+                              )}
+                            </Button>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 }
