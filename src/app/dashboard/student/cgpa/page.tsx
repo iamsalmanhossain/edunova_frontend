@@ -48,6 +48,29 @@ export default function StudentCgpaPage() {
             Manage your semester 1–8 GPAs, switch or compare BTEB Probidhan regulations, simulate your 8th-semester target GPA, and run quick stateless CGPA calculations.
           </p>
         </div>
+      </div>
+
+      {/* Dedicated Tabs: Saved Academic Performance vs Stateless Calculator */}
+      <Tabs defaultValue="performance" className="w-full">
+        <TabsList className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex h-auto p-1 rounded-xl bg-[#eef4f0] border border-[#dce3df]">
+          <TabsTrigger
+            value="performance"
+            className="rounded-lg px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-bold gap-1.5 cursor-pointer truncate"
+          >
+            <BarChart3 className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+            <span className="truncate">My CGPA</span>
+          </TabsTrigger>
+          <TabsTrigger
+            value="calculator"
+            className="rounded-lg px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-bold gap-1.5 cursor-pointer truncate"
+          >
+            <Calculator className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+            <span className="truncate">Quick Calculator</span>
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="performance" className="mt-4">
+      </Tabs>
     </div>
   );
 }
