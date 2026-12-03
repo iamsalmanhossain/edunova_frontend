@@ -388,8 +388,14 @@ export default function StatelessCgpaCalculator() {
                       <Plus className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                     </button>
                   </div>
+                </div>
+              );
+            })}
+          </div>
         </CardContent>
       </Card>
+
+      <RegulationPrioritiesTable probidhans={tableProbidhans} />
     </div>
   );
 }
