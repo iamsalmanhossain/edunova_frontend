@@ -28,6 +28,7 @@ import {
   Landmark,
   Code2,
   BookMarked,
+  BarChart3,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { authService } from "@/services/auth.service";
