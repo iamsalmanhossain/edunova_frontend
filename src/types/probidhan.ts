@@ -90,3 +90,18 @@ export interface StudentPerformanceStudentInfo {
   departmentId?: string;
   semester: number;
 }
+
+export interface StudentPerformanceResponse extends CgpaCalculationResult {
+  message: string;
+  student: StudentPerformanceStudentInfo;
+  results: StudentSemesterGpaRecord[];
+}
+
+export interface SelectStudentProbidhanPayload {
+  probidhanId: string;
+  simulated8thGpa?: number;
+}
+
+export interface SelectStudentProbidhanResponse extends CgpaCalculationResult {
+  message: string;
+}
