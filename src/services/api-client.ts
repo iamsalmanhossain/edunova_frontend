@@ -217,7 +217,9 @@ export async function fetchClient<T = unknown>(
     }
   }
 
-  const targetUrl = makeUrl(activeBaseUrl);
+  const targetUrl = endpoint.startsWith("http")
+    ? endpoint
+    : makeUrl(getApiBaseUrl());
 
   // Configure timeout signal if provided
   let signal = options.signal;
