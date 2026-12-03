@@ -43,6 +43,26 @@ export default function CgpaProbidhanSelectorBar({
                 </Badge>
               )}
             </div>
+            <p className="text-xs text-[#5a6b62]">
+              Select your official BTEB Probidhan regulation or temporarily preview how your CGPA compares under another Probidhan.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex items-end gap-2.5 w-full lg:w-auto">
+            <div className="flex flex-col gap-1 w-full sm:w-auto">
+              <label className="text-[10px] font-bold uppercase tracking-wider text-[#5a6b62]">
+                My Probidhan
+              </label>
+              <select
+                value={isPreviewing ? "" : activeProbidhan?.id || ""}
+                disabled={savingProbidhan || probidhans.length === 0}
+                onChange={(e) => onSelectActive(e.target.value)}
+                className="h-9 w-full rounded-xl border border-[#dce3df] bg-white px-3 text-xs font-semibold text-[#0f1f17] focus:outline-none focus:ring-2 focus:ring-[#0a4b32]/30"
+              >
+                <option value="" disabled>
+                  {savingProbidhan ? "Saving..." : "Select Probidhan"}
+                </option>
+          </div>
         </div>
       </CardContent>
     </Card>
