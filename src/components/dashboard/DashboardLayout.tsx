@@ -100,6 +100,7 @@ export default function DashboardLayout({
     { label: "Class Diary & Notes", href: "/dashboard/student/diary", icon: BookOpen },
     { label: "Attendance Record", href: "/dashboard/student/attendance", icon: Clock },
     { label: "Examinations & Marks", href: "/dashboard/student/results", icon: FileText },
+    { label: "CGPA Calculator", href: "/dashboard/student/cgpa", icon: BarChart3 },
   ];
 
   const teacherNav: NavItem[] = [
