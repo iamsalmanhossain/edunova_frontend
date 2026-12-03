@@ -46,6 +46,35 @@ export default function SemesterGpaModal({
           </div>
           <button
             type="button"
+            onClick={onClose}
+            disabled={saving}
+            className="p-1.5 rounded-xl text-[#5a6b62] hover:bg-gray-100 cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        <form onSubmit={onSubmit} className="space-y-4">
+          <div className="space-y-1.5">
+            <Label htmlFor="semester-gpa-input" className="text-xs font-bold">
+              Semester GPA (0.00 – 4.00)
+            </Label>
+            <Input
+              id="semester-gpa-input"
+              type="number"
+              step="0.01"
+              min="0"
+              max="4"
+              required
+              placeholder="e.g. 3.65"
+              value={gpaInput}
+              onChange={(e) => onChangeGpa(e.target.value)}
+              className="h-10 rounded-xl"
+            />
+          </div>
+
+          <label className="flex items-center gap-2.5 p-3 rounded-xl border border-[#e2e8e4] bg-[#f8faf9] cursor-pointer">
+        </form>
       </div>
     </div>
   );
