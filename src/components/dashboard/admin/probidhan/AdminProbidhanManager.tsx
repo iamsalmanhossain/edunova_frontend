@@ -224,5 +224,68 @@ export default function AdminProbidhanManager({ user: _user }: AdminProbidhanMan
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/12 text-white text-[11px] font-semibold border border-white/15">
               <BookMarked className="w-3.5 h-3.5 text-[#c48b28]" />
               <span>BTEB Regulation Engine</span>
-  return null;
+            </div>
+            <h1 className="text-xl sm:text-2xl font-black tracking-tight">
+              Probidhan &amp; Weightage Management
+            </h1>
+            <p className="text-xs text-emerald-100/80 max-w-xl">
+              Configure semester-wise CGPA weightage regulations (1st–8th semester totaling 100%). Updates automatically increment Probidhan versions and sync to student portals.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleRefresh}
+              disabled={isRefreshing}
+              className="h-9 px-3 rounded-xl border-white/25 bg-white/12 hover:bg-white/20 text-white text-xs font-bold cursor-pointer gap-1.5"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
+              Refresh
+            </Button>
+            <Button
+              size="sm"
+              onClick={openCreateModal}
+              className="h-9 px-3.5 rounded-xl bg-[#c48b28] hover:bg-[#b07b20] text-white text-xs font-bold cursor-pointer gap-1.5 shadow-sm"
+            >
+              <Plus className="w-4 h-4" />
+              New Probidhan
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      {/* Content */}
+      {loading ? (
+        <div className="space-y-3">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <Skeleton key={i} className="h-28 rounded-2xl" />
+          ))}
+        </div>
+      ) : probidhans.length === 0 ? (
+        <Card className="border-[#e2e8e4] rounded-2xl bg-white">
+          <CardContent className="p-10 text-center space-y-3">
+            <div className="w-12 h-12 rounded-2xl bg-[#0a4b32]/10 text-[#0a4b32] flex items-center justify-center mx-auto">
+              <BookMarked className="w-6 h-6" />
+            </div>
+            <h3 className="text-base font-bold text-[#0f1f17]">No Probidhans Configured</h3>
+            <p className="text-xs text-[#5a6b62] max-w-md mx-auto">
+              Create your first BTEB Probidhan regulation (such as 2022 or 2016) so students can track their weighted CGPA.
+            </p>
+            <Button
+              onClick={openCreateModal}
+              className="rounded-xl bg-[#0a4b32] hover:bg-[#073825] text-white text-xs font-bold cursor-pointer gap-1.5"
+            >
+              <Plus className="w-4 h-4" /> Create First Probidhan
+            </Button>
+          </CardContent>
+        </Card>
+      ) : (
+        <Card className="border-[#e2e8e4] rounded-2xl shadow-xs bg-white overflow-hidden">
+          <CardHeader className="p-4 sm:p-5 border-b border-[#e2e8e4]">
+            <CardTitle className="text-sm sm:text-base font-bold text-[#0f1f17]">
+              Configured Probidhan Regulations ({probidhans.length})
+    </div>
+  );
 }
