@@ -167,4 +167,32 @@ export const probidhanService = {
     return res.data;
   },
 
+  /**
+   * Upsert a semester GPA (1-8)
+   */
+  async upsertStudentSemesterGpa(
+    payload: UpsertStudentSemesterGpaPayload
+  ): Promise<UpsertStudentSemesterGpaResponse> {
+    const res = await apiClient.post<UpsertStudentSemesterGpaResponse>(
+      "/dashboard/student/results",
+      payload
+    );
+    if (!res.data) {
+      throw new Error("Failed to save semester GPA");
+    }
+    return res.data;
+  },
+
+  /**
+   * Remove/reset a semester GPA (1-8)
+   */
+  async deleteStudentSemesterGpa(
+    semester: number
+  ): Promise<DeleteStudentSemesterGpaResponse> {
+    const res = await apiClient.delete<DeleteStudentSemesterGpaResponse>(
+      `/dashboard/student/results/${semester}`
+    );
+    return res.data || { message: `Semester ${semester} GPA removed`, semester };
+  },
+
 };
