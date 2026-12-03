@@ -70,3 +70,23 @@ export interface CalculateCgpaPayload {
   }>;
   simulated8thGpa?: number;
 }
+
+export interface StudentSemesterGpaRecord {
+  id: string;
+  studentId: string;
+  departmentId: string;
+  probidhanId: string;
+  semester: number;
+  gpa: number;
+  isReferred: boolean;
+}
+
+export interface StudentPerformanceStudentInfo {
+  id: string;
+  name: string;
+  rollNo: string;
+  registrationNo: string;
+  department: string;
+  departmentId?: string;
+  semester: number;
+}
