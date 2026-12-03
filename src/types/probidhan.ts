@@ -48,3 +48,25 @@ export interface CgpaAnalytics {
     referredSemesters: number[];
   };
 }
+
+export interface CgpaCalculationResult {
+  probidhan: ProbidhanRef;
+  actualCgpa: number;
+  projectedCgpa: number;
+  projected8thGpaUsed: number;
+  is8thSemesterSimulated: boolean;
+  totalSubmittedWeight: number;
+  totalProjectedWeight: number;
+  breakdown: CgpaBreakdownItem[];
+  analytics: CgpaAnalytics;
+}
+
+export interface CalculateCgpaPayload {
+  probidhanId: string;
+  semesters: Array<{
+    semester: number;
+    gpa: number;
+    isReferred?: boolean;
+  }>;
+  simulated8thGpa?: number;
+}
