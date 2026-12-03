@@ -40,7 +40,7 @@ const DEFAULT_WEIGHTS: SemesterWeights = {
   "8": 10,
 };
 
-export default function AdminProbidhanManager({ user: _user }: AdminProbidhanManagerProps) {
+export default function AdminProbidhanManager({}: AdminProbidhanManagerProps) {
   const [probidhans, setProbidhans] = useState<Probidhan[]>([]);
   const [loading, setLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
