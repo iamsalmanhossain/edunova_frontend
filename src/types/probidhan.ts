@@ -15,3 +15,14 @@ export interface ProbidhanRef {
   name: string;
   version: number;
 }
+
+export interface ProbidhanListResponse {
+  message: string;
+  probidhans: Probidhan[];
+}
+
+export interface ProbidhanSyncResponse {
+  upToDate: boolean;
+  latestVersion?: number;
+  probidhans?: Probidhan[];
+}
