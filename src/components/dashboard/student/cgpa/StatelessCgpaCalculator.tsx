@@ -226,5 +226,64 @@ export default function StatelessCgpaCalculator() {
     } catch {
       appToast.info(summary, "CGPA Result");
     }
-  return null;
+  };
+
+  const tableProbidhans = useMemo(() => {
+    return [...probidhans].sort((a, b) => {
+      const numA = parseInt(a.name, 10);
+      const numB = parseInt(b.name, 10);
+      if (!Number.isNaN(numA) && !Number.isNaN(numB)) return numA - numB;
+      return a.name.localeCompare(b.name);
+    });
+  }, [probidhans]);
+
+  return (
+    <div className="space-y-4 sm:space-y-5">
+      <RollLookupBar
+        rollInput={rollInput}
+        loading={lookupLoading}
+        lookupData={lookupData}
+        error={lookupError}
+        notice={lookupNotice}
+        onChangeRoll={(val) => {
+          setRollInput(val);
+          if (lookupError) setLookupError(null);
+        }}
+        onClear={handleClearLookup}
+        onSubmit={handleLookupSubmit}
+      />
+
+      {/* Main CGPA Calculator Card */}
+      <Card className="border-[#e2e8e4] rounded-2xl shadow-xs bg-white">
+        <CardContent className="p-3.5 sm:p-6 space-y-4 sm:space-y-5">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-2.5 sm:space-y-3">
+              <div>
+                <h2 className="text-lg sm:text-2xl font-black text-[#0f1f17] tracking-tight">
+                  CGPA Calculator
+                </h2>
+                <p className="text-xs sm:text-sm text-[#5a6b62]">
+                  Estimate your cumulative grade point average
+                </p>
+              </div>
+
+              <div className="space-y-1">
+                <label
+                  htmlFor="quick-calc-regulation"
+                  className="text-[11px] font-bold uppercase tracking-wider text-[#5a6b62] flex items-center gap-1"
+                >
+                  <span>REGULATION</span>
+                  <span className="text-emerald-600">*</span>
+                </label>
+                <select
+                  id="quick-calc-regulation"
+                  value={selectedProbidhanId}
+                  onChange={(e) => {
+                    setHasManuallySelectedProbidhan(true);
+                    setSelectedProbidhanId(e.target.value);
+                  }}
+                  className="h-9 w-full sm:w-auto sm:min-w-[140px] rounded-xl border border-[#dce3df] bg-white px-3 text-xs font-bold text-[#0f1f17] focus:outline-none focus:ring-2 focus:ring-[#0a4b32]/30"
+      </Card>
+    </div>
+  );
 }
