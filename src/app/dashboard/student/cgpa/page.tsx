@@ -30,5 +30,24 @@ export default function StudentCgpaPage() {
   }
 
   return (
-  return null;
+    <div className="space-y-3.5 sm:space-y-5 max-w-7xl mx-auto pb-10 sm:pb-12 animate-in fade-in duration-200">
+      {/* Header Banner */}
+      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#073825] via-[#0a4b32] to-[#042417] text-white p-4 sm:p-6 shadow-lg shadow-[#0a4b32]/10 border border-[#0d593c]">
+        <div className="pointer-events-none absolute -right-12 -top-12 w-48 h-48 rounded-full bg-emerald-400/10 blur-3xl" />
+        <div className="pointer-events-none absolute -left-8 -bottom-8 w-40 h-40 rounded-full bg-[#c48b28]/15 blur-2xl" />
+
+        <div className="relative z-10 space-y-1.5">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/12 text-white text-[11px] font-semibold border border-white/15">
+            <Award className="w-3.5 h-3.5 text-[#c48b28]" />
+            <span>Dynamic Probidhan &amp; CGPA Engine</span>
+          </div>
+          <h1 className="text-lg sm:text-2xl font-black tracking-tight">
+            CGPA Calculator
+          </h1>
+          <p className="text-[11px] sm:text-xs text-emerald-100/80 max-w-2xl leading-relaxed">
+            Manage your semester 1–8 GPAs, switch or compare BTEB Probidhan regulations, simulate your 8th-semester target GPA, and run quick stateless CGPA calculations.
+          </p>
+        </div>
+    </div>
+  );
 }
