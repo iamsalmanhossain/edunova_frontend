@@ -475,6 +475,106 @@ export default function AdminProbidhanManager({ user: _user }: AdminProbidhanMan
           </CardContent>
         </Card>
       )}
+
+      {/* Create / Edit Modal */}
+      {isModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-xs animate-in fade-in duration-150 overflow-y-auto"
+          onClick={(e) => {
+            if (e.target === e.currentTarget && !saving) {
+              setIsModalOpen(false);
+            }
+          }}
+        >
+          <div className="bg-white rounded-3xl border border-[#dce3df] shadow-2xl w-full max-w-lg p-6 space-y-5 my-8">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-base font-black text-[#0f1f17]">
+                  {editingItem ? `Edit Probidhan ${editingItem.name}` : "Create New Probidhan"}
+                </h3>
+                <p className="text-xs text-[#5a6b62]">
+                  {editingItem
+                    ? `Current version: v${editingItem.version}. Saving will auto-increment the version.`
+                    : "Define semester 1–8 weights totaling exactly 100%."}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(false)}
+                disabled={saving}
+                className="p-1.5 rounded-xl text-[#5a6b62] hover:bg-gray-100 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+                <div className="space-y-1.5">
+                  <Label htmlFor="probidhan-name" className="text-xs font-bold">
+                    Probidhan Name / Year
+                  </Label>
+                  <Input
+                    id="probidhan-name"
+                    type="text"
+                    required
+                    placeholder="e.g. 2022"
+                    value={nameInput}
+                    onChange={(e) => setNameInput(e.target.value)}
+                    className="h-10 rounded-xl"
+                  />
+                </div>
+
+                <label className="flex items-center gap-2.5 h-10 px-3 rounded-xl border border-[#e2e8e4] bg-[#f8faf9] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={isActiveInput}
+                    onChange={(e) => setIsActiveInput(e.target.checked)}
+                    className="w-4 h-4 accent-[#0a4b32] rounded"
+                  />
+                  <span className="text-xs font-bold text-[#0f1f17]">
+                    Active Regulation
+                  </span>
+                </label>
+              </div>
+
+              {/* 8 Semester Weight Inputs */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <Label className="text-xs font-bold">Semester Weightages (%)</Label>
+                  <button
+                    type="button"
+                    onClick={() => setWeightsInput({ ...DEFAULT_WEIGHTS })}
+                    className="text-[11px] font-semibold text-[#0a4b32] hover:underline cursor-pointer"
+                  >
+                    Apply 2022 Standard
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  {Array.from({ length: 8 }, (_, idx) => {
+                    const semKey = String(idx + 1);
+                    return (
+                      <div key={semKey} className="space-y-1">
+                        <Label
+                          htmlFor={`weight-sem-${semKey}`}
+                          className="text-[11px] font-semibold text-[#5a6b62]"
+                        >
+                          Sem {semKey} (%)
+                        </Label>
+                        <Input
+                          id={`weight-sem-${semKey}`}
+                          type="number"
+                          min={0}
+                          max={100}
+                          step="any"
+                          required
+                          value={weightsInput[semKey] ?? 0}
+                          onChange={(e) => handleWeightChange(semKey, e.target.value)}
+                          className="h-9 rounded-xl text-center font-bold text-xs"
+          </div>
+        </div>
+      )}
     </div>
   );
 }
