@@ -110,5 +110,68 @@ export default function StatelessCgpaCalculator() {
 
   const hasAnyInput = useMemo(
     () => Object.values(semesterGpas).some((v) => v.trim() !== ""),
+    [semesterGpas]
+  );
+  const displayedCgpa = hasAnyInput ? (apiCgpa ?? localCgpa) : 0;
+
+  const handleLookupSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmedRoll = rollInput.trim();
+    setLookupError(null);
+    setLookupNotice(null);
+
+    if (!trimmedRoll) {
+      setLookupError("rollNo is required");
+      return;
+    }
+
+    try {
+      setLookupLoading(true);
+      const data = await probidhanService.lookupResultsByRoll(
+        trimmedRoll,
+        selectedProbidhanId || undefined
+      );
+      setLookupData(data);
+
+      if (
+        data.probidhan?.id &&
+        !hasManuallySelectedProbidhan &&
+        probidhans.some((p) => p.id === data.probidhan?.id)
+      ) {
+        setSelectedProbidhanId(data.probidhan.id);
+      }
+
+      if (!data.semesters || data.semesters.length === 0) {
+        setReferredSemesters(new Set());
+        setLookupNotice(
+          "Student found, but no saved semester GPAs yet. You can enter them manually below."
+        );
+        return;
+      }
+
+      const nextGpas = createDefaultGpas();
+      const refSet = new Set<number>();
+      for (const item of data.semesters) {
+        if (item.semester >= 1 && item.semester <= 8) {
+          nextGpas[item.semester] = Number(item.gpa).toFixed(2);
+          if (item.isReferred) refSet.add(item.semester);
+        }
+      }
+      setSemesterGpas(nextGpas);
+      setReferredSemesters(refSet);
+      appToast.success(
+        `Loaded ${data.semesters.length} semester result(s) for ${data.studentName}.`,
+        "Results Loaded"
+      );
+    } catch (err: unknown) {
+      const apiErr = err as ApiClientError;
+      if (apiErr?.status === 429) {
+        setLookupError("Too many lookup requests. Please wait a moment and try again.");
+      } else {
+        setLookupError(
+          apiErr?.message || "Failed to lookup student results. Please try again."
+        );
+      }
+    } finally {
   return null;
 }
