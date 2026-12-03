@@ -84,4 +84,28 @@ export const probidhanService = {
     return res.data || { upToDate: false };
   },
 
+  /**
+   * Returns active Probidhans using localStorage cache + /probidhan/sync check
+   */
+  async getActiveProbidhansWithSync(): Promise<Probidhan[]> {
+    const cached = readCachedProbidhans();
+    if (cached && cached.probidhans.length > 0) {
+      try {
+        const sync = await this.syncProbidhans(cached.version);
+        if (sync.upToDate) {
+          return cached.probidhans;
+        }
+        if (Array.isArray(sync.probidhans) && sync.probidhans.length > 0) {
+          writeCachedProbidhans(sync.probidhans, sync.latestVersion);
+          return sync.probidhans;
+        }
+      } catch {
+        // Fall through to full fetch
+      }
+    }
+
+    const fresh = await this.getActiveProbidhans();
+    return fresh.probidhans || [];
+  },
+
 };
