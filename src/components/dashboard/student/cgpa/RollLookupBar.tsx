@@ -62,6 +62,16 @@ export default function RollLookupBar({
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
             <span>{loading ? "Loading..." : "Load Results"}</span>
           </Button>
+        </form>
+
+        {lookupData && (
+          <div className="flex flex-wrap items-center gap-2 pt-0.5">
+            <Badge className="bg-emerald-50 text-[#0a4b32] border-emerald-200 hover:bg-emerald-50 text-xs font-bold px-3 py-1 gap-1.5">
+              <UserCheck className="w-3.5 h-3.5 shrink-0" />
+              <span className="break-words">
+                {lookupData.studentName} • Roll: {lookupData.rollNo} • {lookupData.department}
+              </span>
+            </Badge>
       </CardContent>
     </Card>
   );
