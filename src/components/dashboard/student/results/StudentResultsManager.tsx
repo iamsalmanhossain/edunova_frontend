@@ -7,10 +7,12 @@ import { studentService } from "@/services/student.service";
 import StudentResultsStatsCard from "./StudentResultsStatsCard";
 import StudentResultsList from "./StudentResultsList";
 import StudentExamDetailModal from "./StudentExamDetailModal";
+import StudentCgpaPerformance from "./StudentCgpaPerformance";
 import StudentResultsSkeleton from "@/components/dashboard/skeletons/StudentResultsSkeleton";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { downloadSecureFile } from "@/utils/fileDownload";
 import { appToast } from "@/store/useToastStore";
-import { Award, RefreshCw, AlertCircle, FileCheck, ShieldCheck } from "lucide-react";
+import { Award, RefreshCw, AlertCircle, FileCheck, ShieldCheck, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface StudentResultsManagerProps {
