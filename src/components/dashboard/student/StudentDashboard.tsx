@@ -55,7 +55,7 @@ export default function StudentDashboard({ user }: StudentDashboardProps) {
       } catch (err: unknown) {
         if (isMounted) {
           const message = err instanceof Error ? err.message : "Failed to load dashboard data";
-          console.error("Student dashboard error:", message);
+          console.warn("Student dashboard overview warning:", message);
           setError(message);
         }
       } finally {
