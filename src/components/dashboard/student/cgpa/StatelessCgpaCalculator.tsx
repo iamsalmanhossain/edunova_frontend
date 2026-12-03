@@ -173,5 +173,58 @@ export default function StatelessCgpaCalculator() {
         );
       }
     } finally {
+      setLookupLoading(false);
+    }
+  };
+
+  const handleClearLookup = () => {
+    setRollInput("");
+    setLookupData(null);
+    setLookupError(null);
+    setLookupNotice(null);
+    setReferredSemesters(new Set());
+  };
+
+  const updateSemesterGpa = (sem: number, raw: string) => {
+    if (raw === "") {
+      setSemesterGpas((prev) => ({ ...prev, [sem]: "" }));
+      return;
+    }
+    const num = parseFloat(raw);
+    if (Number.isNaN(num)) return;
+    const clamped = Math.min(4, Math.max(0, num));
+    setSemesterGpas((prev) => ({
+      ...prev,
+      [sem]: raw.endsWith(".") ? raw : String(clamped),
+    }));
+  };
+
+  const stepSemesterGpa = (sem: number, delta: number) => {
+    const current = parseFloat(semesterGpas[sem] || "0");
+    const base = Number.isNaN(current) ? 0 : current;
+    const next = Math.min(4, Math.max(0, Math.round((base + delta) * 100) / 100));
+    setSemesterGpas((prev) => ({
+      ...prev,
+      [sem]: Number.isInteger(next) ? String(next) : next.toFixed(2),
+    }));
+  };
+
+  const handleReset = () => {
+    setSemesterGpas(createDefaultGpas());
+    setReferredSemesters(new Set());
+    appToast.success("All semester GPAs reset to 4.00.", "Reset Complete");
+  };
+
+  const handleShare = async () => {
+    const regName = selectedProbidhan?.name || "2022";
+    const summary = `Probidhan ${regName} Final CGPA: ${displayedCgpa.toFixed(2)} / 4.00`;
+    try {
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(summary);
+        appToast.success("CGPA summary copied to clipboard!", "Copied");
+      }
+    } catch {
+      appToast.info(summary, "CGPA Result");
+    }
   return null;
 }
