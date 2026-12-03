@@ -27,6 +27,7 @@ import {
   Info,
   Landmark,
   Code2,
+  BookMarked,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { authService } from "@/services/auth.service";
@@ -117,6 +118,7 @@ export default function DashboardLayout({
     { label: "Teacher Management", href: "/dashboard/admin/teachers", icon: CheckCircle2 },
     { label: "Student Management", href: "/dashboard/admin/students", icon: Users },
     { label: "Departments & Subjects", href: "/dashboard/admin/departments", icon: Layers },
+    { label: "Probidhan & CGPA", href: "/dashboard/admin/probidhan", icon: BookMarked },
     { label: "Institution Staff", href: "/dashboard/admin/staff", icon: UserCheck },
     { label: "System Audit Logs", href: "/dashboard/admin/audit-logs", icon: ShieldCheck },
     ...(user.role === "SUPER_ADMIN"

@@ -8,12 +8,15 @@
  * - Provides clear, human-readable errors when backend server is offline
  */
 
-const RENDER_FALLBACK_URL = "https://edunova-backend-tu1r.onrender.com/api/v1";
-const CONFIGURED_API_URL =
-  process.env.NEXT_PUBLIC_API_URL || RENDER_FALLBACK_URL;
-
-// Memory cache for the working API base URL so we don't retry failed localhost ports on every request
-let activeBaseUrl: string = CONFIGURED_API_URL;
+export function getApiBaseUrl(): string {
+  const url = process.env.NEXT_PUBLIC_API_URL?.trim();
+  if (!url) {
+    throw new Error(
+      "NEXT_PUBLIC_API_URL is not configured. Please set it in your .env or .env.local file."
+    );
+  }
+  return url.replace(/\/+$/, "");
+}
 
 interface RequestOptions extends RequestInit {
   skipAuth?: boolean;
@@ -80,7 +83,7 @@ export async function refreshAccessToken(): Promise<string | null> {
   isRefreshing = true;
   refreshPromise = (async () => {
     try {
-      const response = await fetch(`${activeBaseUrl}/auth/refresh`, {
+      const response = await fetch(`${getApiBaseUrl()}/auth/refresh`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -184,7 +187,7 @@ async function parseResponse<T>(response: Response): Promise<ApiResponse<T>> {
 }
 
 /**
- * Primary Native Fetch Wrapper with Auto-Fallback between Local & Render Cloud Backend
+ * Primary Native Fetch Wrapper
  */
 export async function fetchClient<T = unknown>(
   endpoint: string,
@@ -214,7 +217,9 @@ export async function fetchClient<T = unknown>(
     }
   }
 
-  const targetUrl = makeUrl(activeBaseUrl);
+  const targetUrl = endpoint.startsWith("http")
+    ? endpoint
+    : makeUrl(getApiBaseUrl());
 
   // Configure timeout signal if provided
   let signal = options.signal;
@@ -224,69 +229,26 @@ export async function fetchClient<T = unknown>(
     }
   }
 
-  try {
-    const response = await fetch(targetUrl, {
-      ...options,
-      headers,
-      signal,
-    });
+  const response = await fetch(targetUrl, {
+    ...options,
+    headers,
+    signal,
+  });
 
-    // Handle 401 Unauthorized with silent JWT refresh
-    if (response.status === 401 && !options.skipAuth && (options.retryCount || 0) < 1) {
-      const newToken = await refreshAccessToken();
-      if (newToken) {
-        headers.set("Authorization", `Bearer ${newToken}`);
-        return fetchClient<T>(endpoint, {
-          ...options,
-          headers,
-          retryCount: (options.retryCount || 0) + 1,
-        });
-      }
+  // Handle 401 Unauthorized with silent JWT refresh
+  if (response.status === 401 && !options.skipAuth && (options.retryCount || 0) < 1) {
+    const newToken = await refreshAccessToken();
+    if (newToken) {
+      headers.set("Authorization", `Bearer ${newToken}`);
+      return fetchClient<T>(endpoint, {
+        ...options,
+        headers,
+        retryCount: (options.retryCount || 0) + 1,
+      });
     }
-
-    return await parseResponse<T>(response);
-  } catch (error: unknown) {
-    // If local development backend is offline, seamlessly fallback to live Render backend
-    const isNetworkError =
-      error instanceof TypeError &&
-      (error.message.includes("fetch") || error.message.includes("Failed"));
-
-    if (
-      isNetworkError &&
-      !endpoint.startsWith("http") &&
-      activeBaseUrl.includes("localhost")
-    ) {
-      try {
-        const fallbackUrl = makeUrl(RENDER_FALLBACK_URL);
-        const fallbackResponse = await fetch(fallbackUrl, {
-          ...options,
-          headers,
-        });
-
-        if (fallbackResponse.status === 401 && !options.skipAuth && (options.retryCount || 0) < 1) {
-          activeBaseUrl = RENDER_FALLBACK_URL;
-          const newToken = await refreshAccessToken();
-          if (newToken) {
-            headers.set("Authorization", `Bearer ${newToken}`);
-            return fetchClient<T>(endpoint, {
-              ...options,
-              headers,
-              retryCount: (options.retryCount || 0) + 1,
-            });
-          }
-        }
-
-        const parsed = await parseResponse<T>(fallbackResponse);
-        // Switch activeBaseUrl to Render since localhost is unreachable
-        activeBaseUrl = RENDER_FALLBACK_URL;
-        return parsed;
-      } catch (fallbackError: unknown) {
-        throw fallbackError;
-      }
-    }
-
-    throw error;
   }
+
+  return await parseResponse<T>(response);
 }
 
 /**
@@ -334,20 +296,8 @@ export const apiClient = {
       headers.set("Authorization", `Bearer ${token}`);
     }
 
-    let url = makeUrl(activeBaseUrl);
-    let res: Response;
-    try {
-      res = await fetch(url, { ...options, headers, method: "GET" });
-      if (!res.ok && res.status >= 500 && activeBaseUrl.includes("localhost")) {
-        url = makeUrl(RENDER_FALLBACK_URL);
-        res = await fetch(url, { ...options, headers, method: "GET" });
-        activeBaseUrl = RENDER_FALLBACK_URL;
-      }
-    } catch {
-      url = makeUrl(RENDER_FALLBACK_URL);
-      res = await fetch(url, { ...options, headers, method: "GET" });
-      activeBaseUrl = RENDER_FALLBACK_URL;
-    }
+    const url = endpoint.startsWith("http") ? endpoint : makeUrl(getApiBaseUrl());
+    const res = await fetch(url, { ...options, headers, method: "GET" });
 
     // Silent JWT refresh on 401 Unauthorized
     if (res.status === 401 && !options?.skipAuth && (options?.retryCount || 0) < 1) {

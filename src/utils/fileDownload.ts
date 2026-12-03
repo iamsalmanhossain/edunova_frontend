@@ -5,14 +5,10 @@
  * 1. Absolute UUID-free filenames for PDF, Excel, and CSV downloads across teachers and students.
  * 2. Robust binary stream handling with explicit MIME validation (no 204 or JSON corruption).
  * 3. Silent authorization token attachment so downloads never fail with 401 Unauthorized.
- * 4. Automatic fallback between local development and production backends.
  */
 
 import { useAuthStore } from "@/store/useAuthStore";
-
-const RENDER_FALLBACK_URL = "https://edunova-backend-tu1r.onrender.com/api/v1";
-const CONFIGURED_API_URL =
-  process.env.NEXT_PUBLIC_API_URL || RENDER_FALLBACK_URL;
+import { getApiBaseUrl } from "@/services/api-client";
 
 /**
  * Strips raw database UUIDs and cleans filenames to guarantee human-friendly names
@@ -53,11 +49,11 @@ export function getAuthToken(): string {
   );
 }
 
-export function resolveFullApiUrl(endpoint: string, baseUrl = CONFIGURED_API_URL): string {
+export function resolveFullApiUrl(endpoint: string, baseUrl?: string): string {
   if (endpoint.startsWith("http://") || endpoint.startsWith("https://")) {
     return endpoint;
   }
-  const cleanBase = baseUrl.replace(/\/+$/, "");
+  const cleanBase = (baseUrl ?? getApiBaseUrl()).replace(/\/+$/, "");
   let cleanEndpoint = endpoint.startsWith("/") ? endpoint : `/${endpoint}`;
   if (cleanBase.endsWith("/api/v1") && cleanEndpoint.startsWith("/api/v1/")) {
     cleanEndpoint = cleanEndpoint.replace("/api/v1", "");
@@ -80,10 +76,9 @@ export async function downloadSecureFile(
   if (typeof window === "undefined") return;
 
   const token = getAuthToken();
-  const primaryUrl = resolveFullApiUrl(url, CONFIGURED_API_URL);
+  const activeUrl = resolveFullApiUrl(url);
 
   let response: Response | null = null;
-  let activeUrl = primaryUrl;
 
   const headers: Record<string, string> = {
     Accept: "application/pdf, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, text/csv, */*",
@@ -93,37 +88,14 @@ export async function downloadSecureFile(
   }
 
   try {
-    response = await fetch(primaryUrl, {
+    response = await fetch(activeUrl, {
       method: "GET",
       headers,
     });
-
-    // If local dev server returns 404/5xx or fails, retry on live Render backend
-    if (!response.ok && response.status >= 500 && primaryUrl.includes("localhost")) {
-      activeUrl = resolveFullApiUrl(url, RENDER_FALLBACK_URL);
-      response = await fetch(activeUrl, {
-        method: "GET",
-        headers,
-      });
-    }
-  } catch (err) {
-    // If localhost network fails, try fallback Render endpoint
-    if (primaryUrl.includes("localhost")) {
-      try {
-        activeUrl = resolveFullApiUrl(url, RENDER_FALLBACK_URL);
-        response = await fetch(activeUrl, {
-          method: "GET",
-          headers,
-        });
-      } catch {
-        // Fallback to token URL download
-        downloadDirectWithToken(url, defaultFilename);
-        return;
-      }
-    } else {
-      downloadDirectWithToken(url, defaultFilename);
-      return;
-    }
+  } catch {
+    // Fallback to token URL download
+    downloadDirectWithToken(url, defaultFilename);
+    return;
   }
 
   // Silent JWT token refresh retry on 401 Unauthorized
@@ -231,8 +203,7 @@ export function downloadDirectWithToken(
   if (typeof window === "undefined") return;
 
   const token = getAuthToken();
-  const targetBase = CONFIGURED_API_URL;
-  const fullUrl = resolveFullApiUrl(endpoint, targetBase);
+  const fullUrl = resolveFullApiUrl(endpoint);
 
   const delimiter = fullUrl.includes("?") ? "&" : "?";
   let finalUrl = `${fullUrl}${delimiter}`;
