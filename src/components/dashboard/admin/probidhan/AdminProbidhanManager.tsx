@@ -53,6 +53,48 @@ export default function AdminProbidhanManager({ user: _user }: AdminProbidhanMan
   const [weightsInput, setWeightsInput] = useState<SemesterWeights>({ ...DEFAULT_WEIGHTS });
   const [saving, setSaving] = useState(false);
   const [togglingId, setTogglingId] = useState<string | null>(null);
-export default function AdminProbidhanManager({ user: _user }: AdminProbidhanManagerProps) {
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  const loadProbidhans = useCallback(async (silent = false) => {
+    try {
+      if (!silent) setLoading(true);
+      const res = await probidhanService.adminGetAllProbidhans();
+      setProbidhans(res.probidhans || []);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Failed to load Probidhans";
+      appToast.error(msg, "Load Failed");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadProbidhans();
+  }, [loadProbidhans]);
+
+  const handleRefresh = async () => {
+    setIsRefreshing(true);
+    await loadProbidhans(true);
+    setIsRefreshing(false);
+  };
+
+  const weightSum = useMemo(() => {
+    return Array.from({ length: 8 }, (_, i) => {
+      const val = Number(weightsInput[String(i + 1)] ?? 0);
+      return Number.isNaN(val) ? 0 : val;
+    }).reduce((acc, cur) => acc + cur, 0);
+  }, [weightsInput]);
+
+  const isSumValid = Math.abs(weightSum - 100) < 0.001;
+
+  const openCreateModal = () => {
+    setEditingItem(null);
+    setNameInput("");
+    setIsActiveInput(true);
+    setWeightsInput({ ...DEFAULT_WEIGHTS });
+    setIsModalOpen(true);
+  };
+
+  const openEditModal = (item: Probidhan) => {
   return null;
 }
