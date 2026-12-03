@@ -128,5 +128,51 @@ export default function AdminProbidhanManager({ user: _user }: AdminProbidhanMan
       );
       return;
     }
+
+    try {
+      setSaving(true);
+      if (editingItem) {
+        const res = await probidhanService.adminUpdateProbidhan(editingItem.id, {
+          name: nameInput.trim(),
+          isActive: isActiveInput,
+          semesterWeights: weightsInput,
+        });
+        appToast.success(
+          res.message || "Probidhan updated successfully",
+          `Updated (v${res.probidhan?.version ?? editingItem.version + 1})`
+        );
+      } else {
+        const res = await probidhanService.adminCreateProbidhan({
+          name: nameInput.trim(),
+          isActive: isActiveInput,
+          semesterWeights: weightsInput,
+        });
+        appToast.success(res.message || "Probidhan created successfully", "Probidhan Created");
+      }
+      setIsModalOpen(false);
+      await loadProbidhans(true);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Failed to save Probidhan";
+      appToast.error(msg, "Save Failed");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleToggleActive = async (item: Probidhan) => {
+    try {
+      setTogglingId(item.id);
+      const res = await probidhanService.adminUpdateProbidhan(item.id, {
+        isActive: !item.isActive,
+      });
+      await loadProbidhans(true);
+      appToast.success(
+        res.message || `Probidhan "${item.name}" status updated`,
+        item.isActive ? "Deactivated" : "Activated"
+      );
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Failed to update Probidhan status";
+      appToast.error(msg, "Update Failed");
+    } finally {
   return null;
 }
