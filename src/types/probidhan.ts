@@ -26,3 +26,25 @@ export interface ProbidhanSyncResponse {
   latestVersion?: number;
   probidhans?: Probidhan[];
 }
+
+export interface CgpaBreakdownItem {
+  semester: number;
+  gpa: number;
+  weight: number;
+  weightedPoints: number;
+  isReferred: boolean;
+  isSimulated: boolean;
+}
+
+export interface CgpaAnalytics {
+  totalCompletedSemesters: number;
+  trend: "improving" | "declining" | "stable" | string;
+  gpaChangeFromPrevious: number | null;
+  highestSemester: { semester: number; gpa: number } | null;
+  lowestSemester: { semester: number; gpa: number } | null;
+  referredSummary: {
+    hasReferred: boolean;
+    totalReferred: number;
+    referredSemesters: number[];
+  };
+}
