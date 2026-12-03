@@ -3,6 +3,7 @@ import {
   AdminProbidhanMutationResponse,
   CalculateCgpaPayload,
   CgpaCalculationResult,
+  CgpaLookupResponse,
   CreateProbidhanPayload,
   DeleteStudentSemesterGpaResponse,
   Probidhan,
