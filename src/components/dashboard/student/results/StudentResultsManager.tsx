@@ -171,20 +171,46 @@ export default function StudentResultsManager({ user }: StudentResultsManagerPro
         </div>
       )}
 
-      {/* 2. Stats KPI Cards */}
-      <StudentResultsStatsCard stats={data?.stats || null} />
+      {/* 2. Tabbed View: CGPA & Probidhan Performance vs Subject Marksheets */}
+      <Tabs defaultValue="cgpa" className="w-full">
+        <TabsList className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex h-auto p-1 rounded-xl bg-[#eef4f0] border border-[#dce3df]">
+          <TabsTrigger
+            value="cgpa"
+            className="rounded-lg px-4 py-2 text-xs sm:text-sm font-bold gap-1.5 cursor-pointer"
+          >
+            <BarChart3 className="w-4 h-4" />
+            <span>CGPA &amp; Probidhan</span>
+          </TabsTrigger>
+          <TabsTrigger
+            value="marksheets"
+            className="rounded-lg px-4 py-2 text-xs sm:text-sm font-bold gap-1.5 cursor-pointer"
+          >
+            <FileCheck className="w-4 h-4" />
+            <span>Subject Marksheets</span>
+          </TabsTrigger>
+        </TabsList>
 
-      {/* 3. Results List with Mobile Cards, Live Search & Subject Filter */}
-      <StudentResultsList
-        results={data?.results || []}
-        filters={filters}
-        currentSemester={enrolledSemester ?? data?.student?.semester}
-        onFilterChange={handleFilterChange}
-        onViewDetails={(examId) => setSelectedExamId(examId)}
-        onDownloadPdf={handleDownloadPdf}
-        downloadingId={downloadingId}
-        loading={loading}
-      />
+        <TabsContent value="cgpa" className="mt-4">
+          <StudentCgpaPerformance user={user} />
+        </TabsContent>
+
+        <TabsContent value="marksheets" className="mt-4 space-y-4 sm:space-y-5">
+          {/* Stats KPI Cards */}
+          <StudentResultsStatsCard stats={data?.stats || null} />
+
+          {/* Results List with Mobile Cards, Live Search & Subject Filter */}
+          <StudentResultsList
+            results={data?.results || []}
+            filters={filters}
+            currentSemester={enrolledSemester ?? data?.student?.semester}
+            onFilterChange={handleFilterChange}
+            onViewDetails={(examId) => setSelectedExamId(examId)}
+            onDownloadPdf={handleDownloadPdf}
+            downloadingId={downloadingId}
+            loading={loading}
+          />
+        </TabsContent>
+      </Tabs>
 
       {/* 4. Exam Details Modal */}
       <StudentExamDetailModal
