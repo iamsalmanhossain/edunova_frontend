@@ -27,6 +27,7 @@ import {
   Info,
   Landmark,
   Code2,
+  BookMarked,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { authService } from "@/services/auth.service";
