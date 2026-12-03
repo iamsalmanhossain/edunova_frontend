@@ -223,4 +223,33 @@ export const probidhanService = {
     return res.data;
   },
 
+  /**
+   * Update Probidhan weights or active status (auto-increments version)
+   */
+  async adminUpdateProbidhan(
+    id: string,
+    payload: UpdateProbidhanPayload
+  ): Promise<AdminProbidhanMutationResponse> {
+    const res = await apiClient.patch<AdminProbidhanMutationResponse>(
+      `/dashboard/admin/probidhan/${id}`,
+      payload
+    );
+    if (!res.data) {
+      throw new Error("Failed to update Probidhan");
+    }
+    return res.data;
+  },
+
+  /**
+   * Soft-delete / deactivate a Probidhan
+   */
+  async adminDeleteProbidhan(id: string): Promise<AdminProbidhanMutationResponse> {
+    const res = await apiClient.delete<AdminProbidhanMutationResponse>(
+      `/dashboard/admin/probidhan/${id}`
+    );
+    if (!res.data) {
+      throw new Error("Failed to deactivate Probidhan");
+    }
+    return res.data;
+  },
 };
