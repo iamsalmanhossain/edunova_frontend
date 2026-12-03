@@ -135,3 +135,8 @@ export interface UpdateProbidhanPayload {
   isActive?: boolean;
   semesterWeights?: SemesterWeights;
 }
+
+export interface AdminProbidhanMutationResponse {
+  message: string;
+  probidhan: Probidhan;
+}
