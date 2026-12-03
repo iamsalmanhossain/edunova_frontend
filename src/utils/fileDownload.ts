@@ -5,14 +5,10 @@
  * 1. Absolute UUID-free filenames for PDF, Excel, and CSV downloads across teachers and students.
  * 2. Robust binary stream handling with explicit MIME validation (no 204 or JSON corruption).
  * 3. Silent authorization token attachment so downloads never fail with 401 Unauthorized.
- * 4. Automatic fallback between local development and production backends.
  */
 
 import { useAuthStore } from "@/store/useAuthStore";
-
-const RENDER_FALLBACK_URL = "https://edunova-backend-tu1r.onrender.com/api/v1";
-const CONFIGURED_API_URL =
-  process.env.NEXT_PUBLIC_API_URL || RENDER_FALLBACK_URL;
+import { getApiBaseUrl } from "@/services/api-client";
 
 /**
  * Strips raw database UUIDs and cleans filenames to guarantee human-friendly names
