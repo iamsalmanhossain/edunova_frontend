@@ -8,12 +8,15 @@
  * - Provides clear, human-readable errors when backend server is offline
  */
 
-const RENDER_FALLBACK_URL = "https://edunova-backend-tu1r.onrender.com/api/v1";
-const CONFIGURED_API_URL =
-  process.env.NEXT_PUBLIC_API_URL || RENDER_FALLBACK_URL;
-
-// Memory cache for the working API base URL so we don't retry failed localhost ports on every request
-let activeBaseUrl: string = CONFIGURED_API_URL;
+export function getApiBaseUrl(): string {
+  const url = process.env.NEXT_PUBLIC_API_URL?.trim();
+  if (!url) {
+    throw new Error(
+      "NEXT_PUBLIC_API_URL is not configured. Please set it in your .env or .env.local file."
+    );
+  }
+  return url.replace(/\/+$/, "");
+}
 
 interface RequestOptions extends RequestInit {
   skipAuth?: boolean;
