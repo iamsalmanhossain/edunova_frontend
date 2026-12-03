@@ -124,6 +124,28 @@ export const probidhanService = {
     return res.data;
   },
 
+  /**
+   * Public roll-based semester GPA lookup for Quick CGPA Calculator
+   */
+  async lookupResultsByRoll(
+    rollNo: string,
+    probidhanId?: string
+  ): Promise<CgpaLookupResponse> {
+    const query = new URLSearchParams();
+    query.set("rollNo", rollNo.trim());
+    if (probidhanId) {
+      query.set("probidhanId", probidhanId);
+    }
+    const res = await apiClient.get<CgpaLookupResponse>(
+      `/cgpa/lookup?${query.toString()}`,
+      { skipAuth: true }
+    );
+    if (!res.data) {
+      throw new Error("Failed to lookup student results");
+    }
+    return res.data;
+  },
+
   // =========================================================================
   // 2. Student Dashboard Probidhan & Performance APIs
   // =========================================================================
