@@ -153,5 +153,60 @@ export default function StudentCgpaPerformance({ user }: StudentCgpaPerformanceP
 
   const handleSaveSemesterGpa = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (editingSemester === null) return;
+
+    const parsedGpa = parseFloat(gpaInput);
+    if (Number.isNaN(parsedGpa) || parsedGpa < 0 || parsedGpa > 4) {
+      appToast.warning("Please enter a valid GPA between 0.00 and 4.00.", "Invalid GPA");
+      return;
+    }
+
+    const departmentId =
+      user.studentProfile?.department?.id ||
+      performance?.student?.departmentId ||
+      performance?.results?.[0]?.departmentId ||
+      "";
+
+    if (!departmentId) {
+      appToast.error(
+        "Department information is missing from your profile. Please contact administration.",
+        "Missing Department"
+      );
+      return;
+    }
+
+    try {
+      setSavingSemesterGpa(true);
+      const res = await probidhanService.upsertStudentSemesterGpa({
+        departmentId,
+        probidhanId: performance?.probidhan?.id,
+        semester: editingSemester,
+        gpa: Number(parsedGpa.toFixed(2)),
+        isReferred: isReferredInput,
+      });
+      setEditingSemester(null);
+      await loadPerformance({ simGpa: debouncedSimGpa, previewId: previewProbidhanId, silent: true });
+      appToast.success(
+        res.message || `Semester ${editingSemester} GPA saved`,
+        "GPA Updated"
+      );
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Failed to save semester GPA";
+      appToast.error(msg, "Save Failed");
+    } finally {
+      setSavingSemesterGpa(false);
+    }
+  };
+
+  const handleDeleteSemesterGpa = async (semester: number) => {
+    const confirmed = await appConfirm({
+      title: `Remove Semester ${semester} GPA`,
+      message: `Are you sure you want to reset and remove your recorded GPA for Semester ${semester}? Your CGPA will be recalculated automatically.`,
+      confirmText: "Remove GPA",
+      variant: "destructive",
+    });
+    if (!confirmed) return;
+
+    try {
   return null;
 }
