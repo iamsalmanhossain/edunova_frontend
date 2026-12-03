@@ -140,3 +140,9 @@ export interface AdminProbidhanMutationResponse {
   message: string;
   probidhan: Probidhan;
 }
+
+export interface CgpaLookupSemesterItem {
+  semester: number;
+  gpa: number;
+  isReferred: boolean;
+}
