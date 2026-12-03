@@ -561,6 +561,107 @@ export default function StudentCgpaPerformance({ user }: StudentCgpaPerformanceP
                   }
                 }}
                 className="w-24 h-9 rounded-xl text-center font-bold text-sm"
+              />
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* 4. Semester 1–8 GPA Management (Desktop Table + Mobile Cards) */}
+      <Card className="border-[#e2e8e4] rounded-2xl shadow-xs bg-white overflow-hidden">
+        <CardHeader className="p-4 sm:p-5 border-b border-[#e2e8e4] flex flex-row items-center justify-between">
+          <div>
+            <CardTitle className="text-sm sm:text-base font-bold text-[#0f1f17]">
+              Semester 1–8 GPA Breakdown
+            </CardTitle>
+            <p className="text-xs text-[#5a6b62] mt-0.5">
+              Add or update your semester-wise GPA to compute your weighted CGPA under Probidhan{" "}
+              {performance?.probidhan?.name || ""}.
+            </p>
+          </div>
+        </CardHeader>
+
+        <CardContent className="p-0">
+          {/* Desktop Table */}
+          <div className="hidden md:block overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-[#f7faf8] border-b border-[#e2e8e4] text-[11px] font-bold uppercase tracking-wider text-[#5a6b62]">
+                  <th className="py-3 px-5">Semester</th>
+                  <th className="py-3 px-4">Weight (%)</th>
+                  <th className="py-3 px-4">GPA</th>
+                  <th className="py-3 px-4">Weighted Points</th>
+                  <th className="py-3 px-4">Status</th>
+                  <th className="py-3 px-5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#eef3f0] text-xs">
+                {semesterRows.map(({ semester, weight, item, hasSubmittedRecord }) => (
+                  <tr key={semester} className="hover:bg-[#fafcfb] transition-colors">
+                    <td className="py-3.5 px-5 font-bold text-[#0f1f17]">
+                      Semester {semester}
+                    </td>
+                    <td className="py-3.5 px-4 font-semibold text-[#5a6b62]">{weight}%</td>
+                    <td className="py-3.5 px-4 font-black text-[#0f1f17]">
+                      {item ? item.gpa.toFixed(2) : "—"}
+                    </td>
+                    <td className="py-3.5 px-4 font-semibold text-[#0a4b32]">
+                      {item ? item.weightedPoints.toFixed(3) : "—"}
+                    </td>
+                    <td className="py-3.5 px-4">
+                      {!item ? (
+                        <Badge variant="outline" className="text-[#5a6b62] border-[#dce3df]">
+                          Pending
+                        </Badge>
+                      ) : item.isSimulated ? (
+                        <Badge className="bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-100">
+                          Simulated
+                        </Badge>
+                      ) : item.isReferred ? (
+                        <Badge className="bg-rose-100 text-rose-700 border-rose-200 hover:bg-rose-100">
+                          Referred
+                        </Badge>
+                      ) : (
+                        <Badge className="bg-emerald-100 text-emerald-800 border-emerald-200 hover:bg-emerald-100">
+                          Passed
+                        </Badge>
+                      )}
+                    </td>
+                    <td className="py-3.5 px-5 text-right">
+                      <div className="inline-flex items-center gap-1.5">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => openSemesterModal(semester, item)}
+                          className="h-7 px-2.5 rounded-lg text-[11px] font-semibold cursor-pointer gap-1"
+                        >
+                          {hasSubmittedRecord ? (
+                            <>
+                              <Pencil className="w-3 h-3" /> Edit
+                            </>
+                          ) : (
+                            <>
+                              <Plus className="w-3 h-3" /> Add GPA
+                            </>
+                          )}
+                        </Button>
+                        {hasSubmittedRecord && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            disabled={deletingSemester === semester}
+                            onClick={() => handleDeleteSemesterGpa(semester)}
+                            className="h-7 px-2 rounded-lg text-[11px] text-rose-600 border-rose-200 hover:bg-rose-50 cursor-pointer"
+                            aria-label={`Remove Semester ${semester} GPA`}
+                          >
+                            {deletingSemester === semester ? (
+                              <Loader2 className="w-3 h-3 animate-spin" />
+                            ) : (
+                              <Trash2 className="w-3 h-3" />
+                            )}
+                          </Button>
+        </CardContent>
+      </Card>
     </div>
   );
 }
