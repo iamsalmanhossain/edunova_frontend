@@ -1,22 +1,21 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useSyncExternalStore } from "react";
 import AdminProbidhanManager from "@/components/dashboard/admin/probidhan/AdminProbidhanManager";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuthStore } from "@/store/useAuthStore";
 import { authService } from "@/services/auth.service";
-import { AuthUser } from "@/types/auth";
+
+const emptySubscribe = () => () => {};
 
 export default function AdminProbidhanPage() {
   const storeUser = useAuthStore((state) => state.user);
-  const [mounted, setMounted] = useState(false);
-  const [user, setUser] = useState<AuthUser | null>(null);
-
-  useEffect(() => {
-    setMounted(true);
-    const currentUser = storeUser || authService.getCurrentUser();
-    setUser(currentUser);
-  }, [storeUser]);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const user = mounted ? storeUser || authService.getCurrentUser() : null;
 
   if (!mounted || !user) {
     return (
