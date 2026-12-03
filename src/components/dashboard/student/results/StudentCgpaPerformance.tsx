@@ -158,5 +158,188 @@ export default function StudentCgpaPerformance({ user }: StudentCgpaPerformanceP
     performance?.results,
   ]);
 
-  return null;
+  const refreshPerformance = useCallback(
+    async (opts?: { previewId?: string }) => {
+      const res = await probidhanService.getStudentPerformance({
+        simulated8thGpa: debouncedSimGpa,
+        probidhanId: (opts?.previewId ?? previewProbidhanId) || undefined,
+      });
+      setPerformance(res);
+    },
+    [debouncedSimGpa, previewProbidhanId]
+  );
+
+  const handleSelectActiveProbidhan = async (probidhanId: string) => {
+    if (!probidhanId) return;
+    try {
+      setSavingProbidhan(true);
+      const res = await probidhanService.selectStudentProbidhan({
+        probidhanId,
+        simulated8thGpa: debouncedSimGpa,
+      });
+      setPreviewProbidhanId("");
+      setPerformance((prev) => (prev ? { ...prev, ...res } : null));
+      await refreshPerformance({ previewId: "" });
+      appToast.success(res.message || "Probidhan updated successfully", "Probidhan Saved");
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Failed to update Probidhan";
+      appToast.error(msg, "Update Failed");
+    } finally {
+      setSavingProbidhan(false);
+    }
+  };
+
+  const openSemesterModal = (semester: number, existing?: CgpaBreakdownItem) => {
+    setEditingSemester(semester);
+    setGpaInput(existing && !existing.isSimulated ? existing.gpa.toFixed(2) : "");
+    setIsReferredInput(existing ? existing.isReferred : false);
+  };
+
+  const handleSaveSemesterGpa = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (editingSemester === null) return;
+
+    const parsedGpa = parseFloat(gpaInput);
+    if (Number.isNaN(parsedGpa) || parsedGpa < 0 || parsedGpa > 4) {
+      appToast.warning("Please enter a valid GPA between 0.00 and 4.00.", "Invalid GPA");
+      return;
+    }
+
+    try {
+      setSavingSemesterGpa(true);
+      const departmentId = await resolveStudentDepartmentId();
+      if (!departmentId) {
+        appToast.error(
+          "Could not determine your department automatically. Please refresh or contact administration.",
+          "Missing Department"
+        );
+        return;
+      }
+
+      const res = await probidhanService.upsertStudentSemesterGpa({
+        departmentId,
+        probidhanId: performance?.probidhan?.id,
+        semester: editingSemester,
+        gpa: Number(parsedGpa.toFixed(2)),
+        isReferred: isReferredInput,
+      });
+      setEditingSemester(null);
+      await refreshPerformance();
+      appToast.success(res.message || `Semester ${editingSemester} GPA saved`, "GPA Updated");
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Failed to save semester GPA";
+      appToast.error(msg, "Save Failed");
+    } finally {
+      setSavingSemesterGpa(false);
+    }
+  };
+
+  const handleDeleteSemesterGpa = async (semester: number) => {
+    const confirmed = await appConfirm({
+      title: `Remove Semester ${semester} GPA`,
+      message: `Are you sure you want to reset and remove your recorded GPA for Semester ${semester}? Your CGPA will be recalculated automatically.`,
+      confirmText: "Remove GPA",
+      variant: "destructive",
+    });
+    if (!confirmed) return;
+
+    try {
+      setDeletingSemester(semester);
+      const res = await probidhanService.deleteStudentSemesterGpa(semester);
+      await refreshPerformance();
+      appToast.success(res.message || `Semester ${semester} GPA removed`, "GPA Removed");
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Failed to remove semester GPA";
+      appToast.error(msg, "Delete Failed");
+    } finally {
+      setDeletingSemester(null);
+    }
+  };
+
+  const semesterRows: SemesterRowData[] = useMemo(() => {
+    const breakdownMap = new Map<number, CgpaBreakdownItem>();
+    for (const item of performance?.breakdown || []) {
+      breakdownMap.set(item.semester, item);
+    }
+    const resultSemesters = new Set((performance?.results || []).map((r) => r.semester));
+
+    return Array.from({ length: 8 }, (_, idx) => {
+      const sem = idx + 1;
+      const item = breakdownMap.get(sem);
+      const weightFromProbidhan = activeProbidhanObj?.semesterWeights?.[String(sem)];
+      const weight = item?.weight ?? weightFromProbidhan ?? 0;
+      const hasSubmittedRecord = resultSemesters.has(sem) || Boolean(item && !item.isSimulated);
+      return { semester: sem, weight, item, hasSubmittedRecord };
+    });
+  }, [performance, activeProbidhanObj]);
+
+  const cumulativeCgpa = useMemo(() => {
+    const breakdown = performance?.breakdown || [];
+    if (breakdown.length === 0) return 0;
+    return breakdown.reduce(
+      (sum, item) => sum + (Number(item.gpa) * Number(item.weight)) / 100,
+      0
+    );
+  }, [performance?.breakdown]);
+
+  if (loading && !performance) {
+    return (
+      <div className="space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <Skeleton key={i} className="h-28 rounded-2xl" />
+          ))}
+        </div>
+        <Skeleton className="h-36 rounded-2xl" />
+        <Skeleton className="h-80 rounded-2xl" />
+      </div>
+    );
+  }
+
+  const isPreviewing = Boolean(previewProbidhanId);
+
+  return (
+    <div className="space-y-4 sm:space-y-5">
+      <CgpaProbidhanSelectorBar
+        probidhans={probidhans}
+        activeProbidhan={performance?.probidhan}
+        previewProbidhanId={previewProbidhanId}
+        isPreviewing={isPreviewing}
+        savingProbidhan={savingProbidhan}
+        onSelectActive={handleSelectActiveProbidhan}
+        onSelectPreview={setPreviewProbidhanId}
+      />
+
+      <CgpaKpiCards
+        performance={performance}
+        cumulativeCgpa={cumulativeCgpa}
+        simulated8thGpa={simulated8thGpa}
+      />
+
+      <CgpaSimulatorCard
+        simulated8thGpa={simulated8thGpa}
+        cumulativeCgpa={cumulativeCgpa}
+        onChangeSimulatedGpa={setSimulated8thGpa}
+      />
+
+      <CgpaSemesterBreakdown
+        probidhanName={performance?.probidhan?.name}
+        rows={semesterRows}
+        deletingSemester={deletingSemester}
+        onEditSemester={openSemesterModal}
+        onDeleteSemester={handleDeleteSemesterGpa}
+      />
+
+      <SemesterGpaModal
+        semester={editingSemester}
+        gpaInput={gpaInput}
+        isReferredInput={isReferredInput}
+        saving={savingSemesterGpa}
+        onChangeGpa={setGpaInput}
+        onChangeReferred={setIsReferredInput}
+        onClose={() => setEditingSemester(null)}
+        onSubmit={handleSaveSemesterGpa}
+      />
+    </div>
+  );
 }
