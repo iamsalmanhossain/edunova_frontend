@@ -174,5 +174,55 @@ export default function AdminProbidhanManager({ user: _user }: AdminProbidhanMan
       const msg = err instanceof Error ? err.message : "Failed to update Probidhan status";
       appToast.error(msg, "Update Failed");
     } finally {
+      setTogglingId(null);
+    }
+  };
+
+  const handleDeactivate = async (item: Probidhan) => {
+    const confirmed = await appConfirm({
+      title: `Deactivate Probidhan "${item.name}"`,
+      message: `Are you sure you want to deactivate Probidhan "${item.name}"? Existing student records will be preserved, but it will no longer appear in active selection dropdowns.`,
+      confirmText: "Deactivate",
+      variant: "destructive",
+    });
+    if (!confirmed) return;
+
+    try {
+      setDeletingId(item.id);
+      const res = await probidhanService.adminDeleteProbidhan(item.id);
+      await loadProbidhans(true);
+      appToast.success(res.message || "Probidhan deactivated successfully", "Deactivated");
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Failed to deactivate Probidhan";
+      appToast.error(msg, "Delete Failed");
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  const formatUpdatedAt = (iso: string) => {
+    try {
+      return new Date(iso).toLocaleDateString(undefined, {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      });
+    } catch {
+      return iso;
+    }
+  };
+
+  return (
+    <div className="space-y-5 max-w-7xl mx-auto pb-12 animate-in fade-in duration-200">
+      {/* Header Banner */}
+      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#073825] via-[#0a4b32] to-[#042417] text-white p-5 sm:p-6 shadow-lg shadow-[#0a4b32]/10 border border-[#0d593c]">
+        <div className="pointer-events-none absolute -right-12 -top-12 w-48 h-48 rounded-full bg-emerald-400/10 blur-3xl" />
+        <div className="pointer-events-none absolute -left-8 -bottom-8 w-40 h-40 rounded-full bg-[#c48b28]/15 blur-2xl" />
+
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/12 text-white text-[11px] font-semibold border border-white/15">
+              <BookMarked className="w-3.5 h-3.5 text-[#c48b28]" />
+              <span>BTEB Regulation Engine</span>
   return null;
 }
