@@ -123,3 +123,15 @@ export interface DeleteStudentSemesterGpaResponse {
   message: string;
   semester: number;
 }
+
+export interface CreateProbidhanPayload {
+  name: string;
+  isActive: boolean;
+  semesterWeights: SemesterWeights;
+}
+
+export interface UpdateProbidhanPayload {
+  name?: string;
+  isActive?: boolean;
+  semesterWeights?: SemesterWeights;
+}
