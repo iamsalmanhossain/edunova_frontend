@@ -31,6 +31,10 @@ export const metadata: Metadata = {
     "Faculty Portal",
   ],
   authors: [{ name: "Md Salman Hossain" }],
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: "/icon.svg",
+  },
   openGraph: {
     title: "bdEduNova — Digital Campus Platform | Kishoreganj Government Polytechnic Institute",
     description:
