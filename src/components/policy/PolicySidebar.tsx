@@ -25,6 +25,15 @@ export default function PolicySidebar() {
           ))}
         </ul>
       </Card>
+
+      <Card className="border border-[#0a4b32]/20 bg-gradient-to-br from-[#0a4b32] to-[#073222] text-white rounded-2xl p-5 sm:p-6 shadow-md space-y-4">
+        <h3 className="text-base sm:text-lg font-bold">
+          Policy &amp; Data Inquiries
+        </h3>
+        <p className="text-xs text-white/80 leading-relaxed">
+          Have questions regarding student data privacy, account recovery, or institutional policies? Reach out to the KIGPI administration desk.
+        </p>
+      </Card>
     </div>
   );
 }
