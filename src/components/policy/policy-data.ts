@@ -48,4 +48,30 @@ export const POLICY_SECTIONS: PolicySection[] = [
       },
     ],
   },
+  {
+    id: "terms",
+    title: "Terms of Platform Usage",
+    shortTitle: "Terms of Use",
+    icon: Scale,
+    badge: "Portal Rules",
+    summary:
+      "All students, instructors, and administrators accessing the bdEduNova web portal or mobile application agree to follow responsible digital conduct and institutional integrity standards.",
+    points: [
+      {
+        heading: "1. Authorized Account Access",
+        detail:
+          "Each user is responsible for maintaining the confidentiality of their login credentials. Account sharing, impersonation, or unauthorized access attempts are strictly prohibited.",
+      },
+      {
+        heading: "2. Academic Content & Lecture Materials",
+        detail:
+          "Lecture notes, PDFs, syllabi, and exam schedules uploaded by faculty members are intended solely for enrolled KIGPI students' educational use and may not be redistributed commercially.",
+      },
+      {
+        heading: "3. Responsible Reporting",
+        detail:
+          "Any discrepancy in attendance, marks, or profile information must be reported promptly to the respective Department Head or Institute Registrar office.",
+      },
+    ],
+  },
 ];
