@@ -164,7 +164,7 @@ export default function Footer() {
               href="/policy"
               className="hover:text-white transition-colors"
             >
-              Institutional Policy
+              Institutional Policy &amp; Privacy
             </Link>
             <Link
               href="/contact"
