@@ -22,4 +22,15 @@ export interface PolicyFaqItem {
 }
 
 export const POLICY_SECTIONS: PolicySection[] = [
+  {
+    id: "privacy",
+    title: "Privacy & Student Data Protection",
+    shortTitle: "Privacy Policy",
+    icon: Lock,
+    badge: "Data Governance",
+    summary:
+      "bdEduNova safeguards all personal, academic, and institutional records of students, faculty, and administrative staff at Kishoreganj Government Polytechnic Institute (KIGPI).",
+    points: [
+    ],
+  },
 ];
