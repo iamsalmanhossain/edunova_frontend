@@ -100,4 +100,30 @@ export const POLICY_SECTIONS: PolicySection[] = [
       },
     ],
   },
+  {
+    id: "security",
+    title: "Security, Access Control & Audit",
+    shortTitle: "Security Policy",
+    icon: Database,
+    badge: "Enterprise Security",
+    summary:
+      "bdEduNova enforces strict role-based access control (RBAC), encrypted authentication, and continuous audit logging to protect institutional integrity.",
+    points: [
+      {
+        heading: "1. Role-Based Access Control (RBAC)",
+        detail:
+          "Portal capabilities are strictly isolated by verified roles (Student, Teacher, Admin). Teachers can manage only their assigned shift and subjects, while administrative controls require Admin authorization.",
+      },
+      {
+        heading: "2. Encrypted Sessions & Token Security",
+        detail:
+          "All API communications are encrypted over HTTPS with short-lived JWT access tokens, secure refresh rotation, and automatic session invalidation upon logout.",
+      },
+      {
+        heading: "3. Immutable Audit Logging",
+        detail:
+          "Critical academic actions—including attendance submissions, class diary updates, marks entries, and administrative edits—are recorded with timestamps for institutional accountability.",
+      },
+    ],
+  },
 ];
