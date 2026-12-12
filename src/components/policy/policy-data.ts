@@ -134,3 +134,21 @@ export const COMPLIANCE_HIGHLIGHTS: string[] = [
   "Role-isolated access with encrypted JWT authentication.",
   "Full audit trail for attendance, diary & marks updates.",
 ];
+
+export const POLICY_FAQS: PolicyFaqItem[] = [
+  {
+    question: "How can a student correct an error in attendance or marks?",
+    answer:
+      "Students should notify their respective subject instructor or Department Head within 7 days of publication. Verified corrections are logged in the institutional audit trail.",
+  },
+  {
+    question: "Who has access to my academic and contact records?",
+    answer:
+      "Only authorized KIGPI administrators and instructors assigned to your department and shift can view relevant academic records.",
+  },
+  {
+    question: "Are lecture notes and PDFs accessible after graduation?",
+    answer:
+      "Enrolled students retain access to their semester study materials and published transcripts throughout their active academic tenure at KIGPI.",
+  },
+];
