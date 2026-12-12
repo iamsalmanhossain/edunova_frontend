@@ -47,7 +47,7 @@ const HIGHLIGHTS: HighlightItem[] = [
 
 export default function HighlightsStrip() {
   return (
-    <div className="relative z-20 -mt-6 sm:-mt-8 lg:-mt-12 px-2 sm:px-0">
+    <div className="relative z-20 -mt-4 sm:-mt-6 lg:-mt-8 px-2 sm:px-0">
       <Container size="wide">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
