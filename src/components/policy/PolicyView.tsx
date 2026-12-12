@@ -5,6 +5,7 @@ import Container from "@/components/shared/Container";
 import PolicyHero from "./PolicyHero";
 import PolicyFilterBar from "./PolicyFilterBar";
 import PolicySectionCard from "./PolicySectionCard";
+import PolicySidebar from "./PolicySidebar";
 import { POLICY_SECTIONS } from "./policy-data";
 
 export default function PolicyView() {
@@ -26,6 +27,10 @@ export default function PolicyView() {
             {visibleSections.map((section) => (
               <PolicySectionCard key={section.id} section={section} />
             ))}
+          </div>
+
+          <div className="lg:col-span-4">
+            <PolicySidebar />
           </div>
         </div>
       </Container>
