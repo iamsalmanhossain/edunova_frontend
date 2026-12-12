@@ -127,3 +127,10 @@ export const POLICY_SECTIONS: PolicySection[] = [
     ],
   },
 ];
+
+export const COMPLIANCE_HIGHLIGHTS: string[] = [
+  "Strictly 4 BTEB-accredited departments: CST, FOOD, ENT & RAC.",
+  "Zero commercial sale or external sharing of student records.",
+  "Role-isolated access with encrypted JWT authentication.",
+  "Full audit trail for attendance, diary & marks updates.",
+];
