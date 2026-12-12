@@ -1,8 +1,11 @@
 "use client";
 
 import React from "react";
-import { FileText, CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { FileText, CheckCircle2, Mail, Phone, ArrowRight } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { TOP_BAR_CONFIG } from "@/config/navigation";
 import { COMPLIANCE_HIGHLIGHTS } from "./policy-data";
 
 export default function PolicySidebar() {
@@ -33,6 +36,33 @@ export default function PolicySidebar() {
         <p className="text-xs text-white/80 leading-relaxed">
           Have questions regarding student data privacy, account recovery, or institutional policies? Reach out to the KIGPI administration desk.
         </p>
+
+        <div className="space-y-2.5 text-xs text-white/90 pt-1">
+          <div className="flex items-center gap-2">
+            <Mail className="w-4 h-4 text-[#c48b28] shrink-0" />
+            <a href={`mailto:${TOP_BAR_CONFIG.email}`} className="hover:underline">
+              {TOP_BAR_CONFIG.email}
+            </a>
+          </div>
+          <div className="flex items-center gap-2">
+            <Phone className="w-4 h-4 text-[#c48b28] shrink-0" />
+            <a href={`tel:${TOP_BAR_CONFIG.phone}`} className="hover:underline">
+              {TOP_BAR_CONFIG.phone}
+            </a>
+          </div>
+        </div>
+
+        <div className="pt-2">
+          <Button
+            asChild
+            className="w-full bg-[#c48b28] hover:bg-[#b07b22] text-white font-bold text-xs h-10 rounded-xl"
+          >
+            <Link href="/contact" className="flex items-center justify-center gap-2">
+              <span>Contact Administration</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </Button>
+        </div>
       </Card>
     </div>
   );
