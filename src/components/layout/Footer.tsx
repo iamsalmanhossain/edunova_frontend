@@ -161,7 +161,7 @@ export default function Footer() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center">
             <Link
-              href="/about"
+              href="/policy"
               className="hover:text-white transition-colors"
             >
               Institutional Policy
