@@ -229,7 +229,7 @@ export default function HeroSection() {
 
   return (
     <section
-      className="relative overflow-hidden bg-[#021810] text-white flex flex-col justify-between items-center select-none min-h-[calc(100vh-105px)] lg:min-h-[calc(100vh-112px)] min-h-[calc(100dvh-105px)] pt-6 sm:pt-8 lg:pt-10 pb-8 sm:pb-10"
+      className="relative overflow-hidden bg-[#021810] text-white flex flex-col justify-between items-center select-none min-h-[calc(100vh-105px)] lg:min-h-[calc(100vh-112px)] min-h-[calc(100dvh-105px)] pt-6 sm:pt-8 lg:pt-10 pb-14 sm:pb-16 lg:pb-20"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
