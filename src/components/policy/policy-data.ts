@@ -74,4 +74,30 @@ export const POLICY_SECTIONS: PolicySection[] = [
       },
     ],
   },
+  {
+    id: "academic",
+    title: "Academic & Attendance Policy",
+    shortTitle: "Academic Policy",
+    icon: BookOpen,
+    badge: "BTEB & KIGPI",
+    summary:
+      "Academic workflows within bdEduNova strictly reflect Bangladesh Technical Education Board (BTEB) regulations and Kishoreganj Government Polytechnic Institute guidelines.",
+    points: [
+      {
+        heading: "1. Shift & Department Scoping",
+        detail:
+          "Academic records are strictly scoped across our 4 accredited departments (CST, FOOD, ENT, RAC) and dual shifts (1st Shift Morning & 2nd Shift Day).",
+      },
+      {
+        heading: "2. Attendance Compliance",
+        detail:
+          "Theory and practical attendance is recorded digitally per session. Students are expected to maintain the minimum BTEB-mandated attendance threshold to remain eligible for semester final examinations.",
+      },
+      {
+        heading: "3. Assessment & Result Publication",
+        detail:
+          "Continuous assessment marks, class test scores, and final results published on the portal undergo faculty verification before becoming visible in student transcripts.",
+      },
+    ],
+  },
 ];
