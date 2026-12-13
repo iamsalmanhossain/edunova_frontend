@@ -119,7 +119,8 @@ export default function StaffCard({ staff, featured = false }: StaffCardProps) {
     }
   };
 
-  const hasValidImage = isValidImageUrl(rawAvatarUrl) && !imageError;
+  const isDefaultAvatar = !rawAvatarUrl || rawAvatarUrl.includes("default-avatar");
+  const hasValidImage = isValidImageUrl(rawAvatarUrl) && !imageError && !isDefaultAvatar;
 
   // --------------------------------------------------------------------------
   // 1. Featured card (Executive layout for Principal)
@@ -176,21 +177,23 @@ export default function StaffCard({ staff, featured = false }: StaffCardProps) {
                     alt={name}
                     fill
                     sizes="(max-width: 768px) 192px, 208px"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-110"
                     priority
                     onError={() => setImageError(true)}
                   />
                 ) : (
-                  <div className="relative w-full h-full flex items-center justify-center p-6">
-                    <div className="relative w-28 h-28 xs:w-36 xs:h-36 sm:w-40 sm:h-40 transition-transform duration-700 ease-out group-hover:scale-110">
-                      <Image
-                        src={DEFAULT_AVATAR}
-                        alt={name}
-                        fill
-                        className="object-contain"
-                        priority
-                        unoptimized
-                      />
+                  <div className="relative w-full h-full flex items-center justify-center p-5 bg-gradient-to-br from-[#f0f7f3] via-[#f7faf8] to-[#e5f0ea]">
+                    <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white border-2 border-[#0a4b32]/15 shadow-sm flex items-center justify-center p-4 transition-transform duration-700 ease-out group-hover:scale-105">
+                      <div className="relative w-full h-full">
+                        <Image
+                          src={DEFAULT_AVATAR}
+                          alt={name}
+                          fill
+                          className="object-contain"
+                          priority
+                          unoptimized
+                        />
+                      </div>
                     </div>
                   </div>
                 )}
@@ -336,7 +339,7 @@ export default function StaffCard({ staff, featured = false }: StaffCardProps) {
 
         {/* Media Container with 3D Depth Layer */}
         <div
-          className="relative h-56 xs:h-60 w-full overflow-hidden bg-gradient-to-b from-[#f8faf9] to-[#edf3ef]"
+          className="relative h-56 sm:h-60 w-full overflow-hidden bg-gradient-to-b from-[#f4f8f5] to-[#e9f1ec]"
           style={{ transform: "translateZ(15px)" }}
         >
           {hasValidImage ? (
@@ -346,7 +349,7 @@ export default function StaffCard({ staff, featured = false }: StaffCardProps) {
                 alt={name}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-110"
                 loading="lazy"
                 onError={() => setImageError(true)}
               />
@@ -354,19 +357,21 @@ export default function StaffCard({ staff, featured = false }: StaffCardProps) {
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-10" />
             </>
           ) : (
-            <div className="relative w-full h-full flex items-center justify-center p-6">
+            <div className="relative w-full h-full flex items-center justify-center pb-4 pt-2 px-6">
               {/* Ambient radial aurora backglow on hover */}
               <div className="absolute w-36 h-36 rounded-full bg-emerald-500/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-              <div className="relative w-28 h-28 xs:w-32 xs:h-32 transition-transform duration-700 ease-out group-hover:scale-110 group-hover:-translate-y-1">
-                <Image
-                  src={DEFAULT_AVATAR}
-                  alt={name}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                  className="object-contain"
-                  loading="lazy"
-                  unoptimized
-                />
+              <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white border-2 border-[#0a4b32]/15 shadow-sm flex items-center justify-center p-4 transition-transform duration-700 ease-out group-hover:scale-105 group-hover:-translate-y-1">
+                <div className="relative w-full h-full">
+                  <Image
+                    src={DEFAULT_AVATAR}
+                    alt={name}
+                    fill
+                    sizes="(max-width: 640px) 112px, 128px"
+                    className="object-contain"
+                    loading="lazy"
+                    unoptimized
+                  />
+                </div>
               </div>
             </div>
           )}

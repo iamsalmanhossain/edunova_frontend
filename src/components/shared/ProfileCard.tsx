@@ -36,7 +36,7 @@ export default function ProfileCard({
                 alt={user.name}
                 fill
                 sizes="(max-width: 768px) 160px, 208px"
-                className="object-cover transition-transform duration-300 hover:scale-105"
+                className="object-cover object-top transition-transform duration-300 hover:scale-105"
                 priority
               />
             </div>
@@ -101,15 +101,33 @@ export default function ProfileCard({
 
   return (
     <Card className="group overflow-hidden border border-[#e2e8e4] hover:border-[#0a4b32]/40 hover:shadow-md transition-all duration-200 bg-white flex flex-col min-w-0">
-      <div className="relative h-48 xs:h-60 w-full overflow-hidden bg-white">
-        <Image
-          src={getSafeAvatarUrl(user.avatarUrl)}
-          alt={user.name}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
-          loading="lazy"
-        />
+      <div className="relative h-48 sm:h-56 w-full overflow-hidden bg-gradient-to-b from-[#f4f8f5] to-[#e9f1ec]">
+        {getSafeAvatarUrl(user.avatarUrl).includes("default-avatar") ? (
+          <div className="w-full h-full flex items-center justify-center p-5">
+            <div className="relative w-28 h-28 rounded-full bg-white border-2 border-[#0a4b32]/15 shadow-sm flex items-center justify-center p-4 transition-transform duration-300 group-hover:scale-105">
+              <div className="relative w-full h-full">
+                <Image
+                  src="/images/default-avatar.svg"
+                  alt={user.name}
+                  fill
+                  sizes="112px"
+                  className="object-contain"
+                  loading="lazy"
+                  unoptimized
+                />
+              </div>
+            </div>
+          </div>
+        ) : (
+          <Image
+            src={getSafeAvatarUrl(user.avatarUrl)}
+            alt={user.name}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
+            loading="lazy"
+          />
+        )}
 
         <div className="absolute top-3 right-3 flex flex-col gap-1 items-end">
           {shift && (
