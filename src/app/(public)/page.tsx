@@ -10,6 +10,8 @@ import GallerySection from "@/components/home/GallerySection";
 import PortalCTA from "@/components/home/PortalCTA";
 import DeveloperSection from "@/components/home/DeveloperSection";
 
+export const revalidate = 60;
+
 export default function HomePage() {
   return (
     <>
