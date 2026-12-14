@@ -161,8 +161,8 @@ export default function StaffCard({ staff, featured = false }: StaffCardProps) {
             }}
           />
 
-          {/* Top Moving Laser Light Shimmer */}
-          <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-transparent via-[#c48b28] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-30 pointer-events-none" />
+          {/* Permanent Executive Top Accent Bar */}
+          <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#0a4b32] via-[#c48b28] to-[#0a4b32] z-30 pointer-events-none" />
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 sm:p-8 items-center relative z-20">
             {/* Left Photo Column with 3D elevation */}
