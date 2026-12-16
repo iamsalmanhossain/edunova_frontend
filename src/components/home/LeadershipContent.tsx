@@ -265,15 +265,23 @@ export default function LeadershipContent({
               <Link href="/people" className="inline-flex items-center gap-2.5">
                 <Users className="w-4 h-4 text-[#0a4b32]" />
                 <span>
-                  Explore All Institutional Staff Directory (
+                   All Staff  
+                  {/* (
                   {staffList.length > 0
                     ? `${staffList.length}+ Personnel`
                     : "Faculty & Officers"}
-                  )
+                  ) */}
                 </span>
                 <ArrowRight className="w-4 h-4 text-[#c48b28] group-hover:translate-x-1 transition-transform" />
               </Link>
             </Button>
+
+
+     
+     
+  
+      
+
           </div>
         </div>
       </Container>

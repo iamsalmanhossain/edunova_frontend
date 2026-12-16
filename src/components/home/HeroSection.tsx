@@ -14,6 +14,7 @@ import {
   ChevronRight,
   Maximize2,
   X,
+  ArrowDown,
 } from "lucide-react";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
 import Container from "@/components/shared/Container";
@@ -474,7 +475,21 @@ export default function HeroSection() {
               <span>Explore Campus</span>
               <ArrowRight className="w-3.5 h-3.5 ml-1 transition-transform group-hover:translate-x-1" />
             </Link>
+
+
+           
+
           </motion.div>
+
+           <a
+              href="https://github.com/iamsalmanhossain/edunova_app/releases/download/v1.0.0/bdedunova.apk"
+              download="bdedunova.apk"
+              className="relative z-10 flex items-center justify-center gap-2 px-6 sm:px-7 h-11 text-xs sm:text-sm font-semibold text-white bg-[#031d13]/90 hover:bg-[#05281a] backdrop-blur-xl rounded-[10px] transition-colors w-full sm:w-auto"
+            >
+              <Compass className="w-4 h-4 text-[#ecdcb9] shrink-0 transition-transform group-hover:rotate-45" />
+              <span>Download App</span>
+              <ArrowDown className="w-3.5 h-3.5 ml-1 transition-transform group-hover:translate-x-1" />
+            </a>
         </div>
 
         {/* Minimal Centered Story Progress Indicators & Chevrons */}
@@ -506,19 +521,18 @@ export default function HeroSection() {
                   title={slide.caption}
                 >
                   <div
-                    className={`h-full rounded-full transition-all ${
-                      isPast
+                    className={`h-full rounded-full transition-all ${isPast
                         ? "w-full bg-[#ecdcb9]"
                         : isCurrent
-                        ? "bg-gradient-to-r from-[#ecdcb9] via-emerald-300 to-[#c48b28] shadow-[0_0_8px_#ecdcb9]"
-                        : "w-0"
-                    }`}
+                          ? "bg-gradient-to-r from-[#ecdcb9] via-emerald-300 to-[#c48b28] shadow-[0_0_8px_#ecdcb9]"
+                          : "w-0"
+                      }`}
                     style={
                       isCurrent
                         ? {
-                            width: `${progress}%`,
-                            transition: isPaused ? "none" : "width 50ms linear",
-                          }
+                          width: `${progress}%`,
+                          transition: isPaused ? "none" : "width 50ms linear",
+                        }
                         : undefined
                     }
                   />
