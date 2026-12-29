@@ -116,6 +116,10 @@ export const NAVIGATION_ITEMS: NavItem[] = [
     ],
   },
   {
+    name: "App Download",
+    href: "/#app-download",
+  },
+  {
     name: "Contact",
     href: "/contact",
   },
