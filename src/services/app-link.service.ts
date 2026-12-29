@@ -63,4 +63,23 @@ function normalizeAppLinkList(
 }
 
 export const appLinkService = {
+  /**
+   * Public Endpoint: Get latest active app link
+   * GET /app-links/latest?platform=ANDROID
+   */
+  async getLatestAppLink(platform = "ANDROID"): Promise<AppLink | null> {
+    try {
+      const qs = platform ? `?platform=${encodeURIComponent(platform)}` : "";
+      const res = await apiClient.get<AppLink>(`/app-links/latest${qs}`, {
+        skipAuth: true,
+      });
+      const item = (res as { data?: AppLink })?.data ?? (res as unknown as AppLink);
+      if (item && typeof item === "object" && "downloadUrl" in item && item.isActive !== false) {
+        return item;
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  },
 };
