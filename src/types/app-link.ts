@@ -22,3 +22,20 @@ export interface CreateAppLinkPayload {
 }
 
 export type UpdateAppLinkPayload = Partial<CreateAppLinkPayload>;
+
+export interface QueryAppLinksParams {
+  page?: number;
+  limit?: number;
+  platform?: string;
+  isActive?: boolean;
+}
+
+export interface AppLinkListResponse {
+  data: AppLink[];
+  meta: {
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+  };
+}
