@@ -173,6 +173,28 @@ export default function AdminAppLinksManager({
           {meta.total} total release{meta.total === 1 ? "" : "s"}
         </span>
       </div>
+
+      <div className="bg-white border border-[#dce3df] rounded-2xl shadow-xs overflow-hidden">
+        {loading ? (
+          <div className="p-6 space-y-3 animate-pulse">
+            {[1, 2, 3].map((n) => (
+              <div key={n} className="h-14 rounded-xl bg-[#f4f6f5]" />
+            ))}
+          </div>
+        ) : items.length === 0 ? (
+          <div className="p-10 text-center space-y-2">
+            <Smartphone className="w-10 h-10 text-[#5a6b62]/40 mx-auto" />
+            <p className="text-sm font-bold text-[#0f1f17]">
+              No app release links found
+            </p>
+            <p className="text-xs text-[#5a6b62]">
+              Click &ldquo;Add App Link&rdquo; to publish your first mobile build.
+            </p>
+          </div>
+        ) : (
+          <div className="p-4 text-xs text-[#5a6b62]">{items.length} releases loaded</div>
+        )}
+      </div>
     </div>
   );
 }
