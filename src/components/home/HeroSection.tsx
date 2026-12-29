@@ -14,7 +14,6 @@ import {
   ChevronRight,
   Maximize2,
   X,
-  ArrowDown,
 } from "lucide-react";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
 import Container from "@/components/shared/Container";
