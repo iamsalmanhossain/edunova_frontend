@@ -13,12 +13,14 @@ import {
   CheckCircle2,
   XCircle,
   Pencil,
+  Trash2,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { AuthUser } from "@/types/auth";
 import { AppLink } from "@/types/app-link";
 import { appLinkService } from "@/services/app-link.service";
 import { appToast } from "@/store/useToastStore";
+import { appConfirm } from "@/store/useConfirmStore";
 import { Button } from "@/components/ui/button";
 
 interface AdminAppLinksManagerProps {
@@ -61,6 +63,29 @@ export default function AdminAppLinksManager({
     } catch (err: unknown) {
       const msg =
         err instanceof Error ? err.message : "Failed to mark as latest";
+      appToast.error(msg);
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleDelete = async (item: AppLink) => {
+    const confirmed = await appConfirm({
+      title: "Delete App Release",
+      message: `Are you sure you want to delete ${item.versionName} (${item.platform})? This action cannot be undone.`,
+      confirmText: "Delete",
+      variant: "destructive",
+    });
+    if (!confirmed) return;
+
+    try {
+      setBusyId(item.id);
+      await appLinkService.deleteAppLink(item.id);
+      appToast.success("App link deleted successfully.");
+      await fetchAppLinks();
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error ? err.message : "Failed to delete app link";
       appToast.error(msg);
     } finally {
       setBusyId(null);
@@ -381,6 +406,16 @@ export default function AdminAppLinksManager({
                           className="p-1.5 rounded-lg text-gray-500 hover:text-[#0a4b32] hover:bg-[#f0f7f3] transition-colors cursor-pointer"
                         >
                           <Pencil className="w-4 h-4" />
+                        </button>
+
+                        <button
+                          type="button"
+                          disabled={busyId === item.id}
+                          onClick={() => handleDelete(item)}
+                          title="Delete release"
+                          className="p-1.5 rounded-lg text-gray-500 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                        >
+                          <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
                     </td>
