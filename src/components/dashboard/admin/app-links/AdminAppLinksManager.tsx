@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Smartphone,
   Plus,
@@ -111,7 +111,7 @@ export default function AdminAppLinksManager({
     }
   };
 
-  const fetchAppLinks = useCallback(async () => {
+  const fetchAppLinks = async () => {
     try {
       setLoading(true);
       const res = await appLinkService.getAppLinks({
@@ -134,7 +134,7 @@ export default function AdminAppLinksManager({
     } finally {
       setLoading(false);
     }
-  }, [page, platformFilter, activeFilter]);
+  };
 
   useEffect(() => {
     if (!isAdmin) return;
