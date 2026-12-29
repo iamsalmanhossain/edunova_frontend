@@ -107,4 +107,34 @@ export const appLinkService = {
     const res = await apiClient.get<AppLink>(`/app-links/${id}`);
     return (res.data ?? (res as unknown as AppLink));
   },
+
+  /**
+   * Admin Endpoint: Create a new app link
+   * POST /app-links
+   */
+  async createAppLink(payload: CreateAppLinkPayload): Promise<AppLink> {
+    const res = await apiClient.post<AppLink>("/app-links", payload);
+    return (res.data ?? (res as unknown as AppLink));
+  },
+
+  /**
+   * Admin Endpoint: Update an existing app link
+   * PATCH /app-links/:id
+   */
+  async updateAppLink(
+    id: string,
+    payload: UpdateAppLinkPayload
+  ): Promise<AppLink> {
+    const res = await apiClient.patch<AppLink>(`/app-links/${id}`, payload);
+    return (res.data ?? (res as unknown as AppLink));
+  },
+
+  /**
+   * Admin Endpoint: Delete an app link
+   * DELETE /app-links/:id
+   */
+  async deleteAppLink(id: string): Promise<boolean> {
+    await apiClient.delete(`/app-links/${id}`);
+    return true;
+  },
 };
