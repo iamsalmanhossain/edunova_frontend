@@ -1,8 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
-import { Smartphone, Plus, Filter } from "lucide-react";
+import React, { useState, useEffect, useCallback } from "react";
+import { Smartphone, Plus, Filter, RefreshCw } from "lucide-react";
 import { AuthUser } from "@/types/auth";
+import { AppLink } from "@/types/app-link";
+import { appLinkService } from "@/services/app-link.service";
+import { appToast } from "@/store/useToastStore";
 import { Button } from "@/components/ui/button";
 
 interface AdminAppLinksManagerProps {
@@ -12,11 +15,79 @@ interface AdminAppLinksManagerProps {
 export default function AdminAppLinksManager({
   user,
 }: AdminAppLinksManagerProps) {
+  const [items, setItems] = useState<AppLink[]>([]);
+  const [loading, setLoading] = useState(true);
   const [platformFilter, setPlatformFilter] = useState<string>("ALL");
   const [activeFilter, setActiveFilter] = useState<string>("ALL");
   const [page, setPage] = useState(1);
+  const [meta, setMeta] = useState({
+    total: 0,
+    page: 1,
+    limit: 10,
+    totalPages: 1,
+  });
   const [isModalOpen, setIsModalOpen] = useState(false);
   const isAdmin = user.role === "ADMIN" || user.role === "SUPER_ADMIN";
+
+  const fetchAppLinks = useCallback(async () => {
+    try {
+      setLoading(true);
+      const res = await appLinkService.getAppLinks({
+        page,
+        limit: 10,
+        platform: platformFilter !== "ALL" ? platformFilter : undefined,
+        isActive:
+          activeFilter === "ACTIVE"
+            ? true
+            : activeFilter === "INACTIVE"
+            ? false
+            : undefined,
+      });
+      setItems(res.data || []);
+      setMeta(res.meta);
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error ? err.message : "Failed to load app links";
+      appToast.error(msg);
+    } finally {
+      setLoading(false);
+    }
+  }, [page, platformFilter, activeFilter]);
+
+  useEffect(() => {
+    if (!isAdmin) return;
+    let active = true;
+    appLinkService
+      .getAppLinks({
+        page,
+        limit: 10,
+        platform: platformFilter !== "ALL" ? platformFilter : undefined,
+        isActive:
+          activeFilter === "ACTIVE"
+            ? true
+            : activeFilter === "INACTIVE"
+            ? false
+            : undefined,
+      })
+      .then((res) => {
+        if (!active) return;
+        setItems(res.data || []);
+        setMeta(res.meta);
+      })
+      .catch((err: unknown) => {
+        if (!active) return;
+        const msg =
+          err instanceof Error ? err.message : "Failed to load app links";
+        appToast.error(msg);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [isAdmin, page, platformFilter, activeFilter]);
 
   if (!isAdmin) {
     return (
@@ -43,14 +114,25 @@ export default function AdminAppLinksManager({
           </div>
         </div>
 
-        <Button
-          type="button"
-          onClick={() => setIsModalOpen(true)}
-          className="h-10 px-4 rounded-xl bg-[#0a4b32] hover:bg-[#073825] text-white text-xs font-bold gap-1.5 cursor-pointer"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Add App Link</span>
-        </Button>
+        <div className="flex items-center gap-2 shrink-0">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={fetchAppLinks}
+            disabled={loading}
+            className="h-10 px-3 rounded-xl border-[#dce3df] text-xs font-semibold cursor-pointer"
+          >
+            <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
+          </Button>
+          <Button
+            type="button"
+            onClick={() => setIsModalOpen(true)}
+            className="h-10 px-4 rounded-xl bg-[#0a4b32] hover:bg-[#073825] text-white text-xs font-bold gap-1.5 cursor-pointer"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Add App Link</span>
+          </Button>
+        </div>
       </div>
 
       <div className="bg-white border border-[#dce3df] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
@@ -88,7 +170,7 @@ export default function AdminAppLinksManager({
         </div>
 
         <span className="text-xs font-semibold text-[#5a6b62]">
-          Page {page}
+          {meta.total} total release{meta.total === 1 ? "" : "s"}
         </span>
       </div>
     </div>
