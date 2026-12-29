@@ -11,3 +11,14 @@ export interface AppLink {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface CreateAppLinkPayload {
+  versionName: string;
+  downloadUrl: string;
+  platform?: AppPlatform;
+  releaseNotes?: string;
+  isLatest?: boolean;
+  isActive?: boolean;
+}
+
+export type UpdateAppLinkPayload = Partial<CreateAppLinkPayload>;
