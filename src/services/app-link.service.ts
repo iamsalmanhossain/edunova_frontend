@@ -82,4 +82,29 @@ export const appLinkService = {
       return null;
     }
   },
+
+  /**
+   * Admin Endpoint: List paginated app links
+   * GET /app-links
+   */
+  async getAppLinks(params?: QueryAppLinksParams): Promise<AppLinkListResponse> {
+    const query = new URLSearchParams();
+    if (params?.page) query.set("page", String(params.page));
+    if (params?.limit) query.set("limit", String(params.limit));
+    if (params?.platform) query.set("platform", params.platform);
+    if (params?.isActive !== undefined) query.set("isActive", String(params.isActive));
+
+    const qs = query.toString() ? `?${query.toString()}` : "";
+    const res = await apiClient.get<unknown>(`/app-links${qs}`);
+    return normalizeAppLinkList(res, params?.page || 1, params?.limit || 20);
+  },
+
+  /**
+   * Admin Endpoint: Get single app link by ID
+   * GET /app-links/:id
+   */
+  async getAppLinkById(id: string): Promise<AppLink> {
+    const res = await apiClient.get<AppLink>(`/app-links/${id}`);
+    return (res.data ?? (res as unknown as AppLink));
+  },
 };
