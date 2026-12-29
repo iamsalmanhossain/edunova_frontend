@@ -2,9 +2,10 @@
 
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { X, Smartphone, AlertCircle, Link as LinkIcon } from "lucide-react";
+import { X, Smartphone, AlertCircle, Link as LinkIcon, Sparkles, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { AppLink } from "@/types/app-link";
 
 interface AppLinkFormModalProps {
@@ -172,6 +173,58 @@ export default function AppLinkFormModal({
                 {errors.downloadUrl.message}
               </p>
             )}
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-[#0f1f17] mb-1">
+              Release Notes (Optional)
+            </label>
+            <Textarea
+              rows={3}
+              placeholder="Initial release with student attendance, diary, and biometric login..."
+              {...register("releaseNotes")}
+              className="text-xs rounded-xl border-[#dce3df] resize-y"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <label className="flex items-center justify-between p-3 rounded-xl bg-[#f7faf8] border border-[#dce3df] cursor-pointer">
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-[#c48b28]" />
+                <div>
+                  <span className="block text-xs font-bold text-[#0f1f17]">
+                    Mark as Latest
+                  </span>
+                  <span className="block text-[10px] text-[#5a6b62]">
+                    Featured on Landing Page
+                  </span>
+                </div>
+              </div>
+              <input
+                type="checkbox"
+                {...register("isLatest")}
+                className="w-4 h-4 accent-[#0a4b32] rounded cursor-pointer"
+              />
+            </label>
+
+            <label className="flex items-center justify-between p-3 rounded-xl bg-[#f7faf8] border border-[#dce3df] cursor-pointer">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                <div>
+                  <span className="block text-xs font-bold text-[#0f1f17]">
+                    Active Status
+                  </span>
+                  <span className="block text-[10px] text-[#5a6b62]">
+                    Visible for public download
+                  </span>
+                </div>
+              </div>
+              <input
+                type="checkbox"
+                {...register("isActive")}
+                className="w-4 h-4 accent-[#0a4b32] rounded cursor-pointer"
+              />
+            </label>
           </div>
 
           <div className="pt-4 flex items-center justify-end gap-2 border-t border-[#dce3df]">
