@@ -10,6 +10,7 @@ import {
   Sparkles,
   FileText,
   ExternalLink,
+  Clock,
 } from "lucide-react";
 import Container from "@/components/shared/Container";
 import { Badge } from "@/components/ui/badge";
@@ -168,7 +169,19 @@ export default function AppDownloadSection() {
                     <ExternalLink className="w-3.5 h-3.5 opacity-80" />
                   </a>
                 </div>
-              ) : null}
+              ) : (
+                <div className="rounded-2xl bg-white/10 border border-white/15 p-6 backdrop-blur-md text-center space-y-3">
+                  <div className="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center mx-auto text-[#ecdcb9]">
+                    <Clock className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-base font-bold text-white">
+                    Mobile App Release Updating
+                  </h3>
+                  <p className="text-xs text-white/75 leading-relaxed">
+                    No active APK release is currently published. Please check back shortly or contact the KIGPI administration desk.
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </motion.div>
