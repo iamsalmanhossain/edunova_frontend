@@ -2,8 +2,9 @@
 
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { X, Smartphone, AlertCircle } from "lucide-react";
+import { X, Smartphone, AlertCircle, Link as LinkIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { AppLink } from "@/types/app-link";
 
 interface AppLinkFormModalProps {
@@ -21,6 +22,8 @@ interface AppLinkFormValues {
   isLatest: boolean;
   isActive: boolean;
 }
+
+const URL_REGEX = /^https?:\/\/[^\s/$.?#].[^\s]*$/i;
 
 export default function AppLinkFormModal({
   isOpen,
@@ -114,6 +117,62 @@ export default function AppLinkFormModal({
               <span>{serverError}</span>
             </div>
           )}
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label className="block text-xs font-bold text-[#0f1f17] mb-1">
+                Version Name <span className="text-rose-500">*</span>
+              </label>
+              <Input
+                placeholder="e.g. v1.0.0"
+                {...register("versionName", {
+                  required: "Version name is required",
+                })}
+                className="h-10 text-xs rounded-xl border-[#dce3df]"
+              />
+              {errors.versionName && (
+                <p className="text-[11px] text-rose-600 mt-1">
+                  {errors.versionName.message}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-[#0f1f17] mb-1">
+                Platform
+              </label>
+              <select
+                {...register("platform")}
+                className="w-full h-10 px-3 rounded-xl border border-[#dce3df] bg-white text-xs font-semibold text-[#0f1f17] focus:outline-none focus:ring-2 focus:ring-[#0a4b32]"
+              >
+                <option value="ANDROID">ANDROID</option>
+                <option value="IOS">IOS</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-[#0f1f17] mb-1 flex items-center gap-1.5">
+              <LinkIcon className="w-3.5 h-3.5 text-[#0a4b32]" />
+              <span>Download URL</span> <span className="text-rose-500">*</span>
+            </label>
+            <Input
+              placeholder="https://github.com/.../releases/download/v1.0.0/bdedunova.apk"
+              {...register("downloadUrl", {
+                required: "Download URL is required",
+                pattern: {
+                  value: URL_REGEX,
+                  message: "Please enter a valid http/https URL",
+                },
+              })}
+              className="h-10 text-xs rounded-xl border-[#dce3df]"
+            />
+            {errors.downloadUrl && (
+              <p className="text-[11px] text-rose-600 mt-1">
+                {errors.downloadUrl.message}
+              </p>
+            )}
+          </div>
 
           <div className="pt-4 flex items-center justify-end gap-2 border-t border-[#dce3df]">
             <Button
