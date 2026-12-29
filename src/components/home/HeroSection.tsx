@@ -475,21 +475,7 @@ export default function HeroSection() {
               <span>Explore Campus</span>
               <ArrowRight className="w-3.5 h-3.5 ml-1 transition-transform group-hover:translate-x-1" />
             </Link>
-
-
-           
-
           </motion.div>
-
-           <a
-              href="https://github.com/iamsalmanhossain/edunova_app/releases/download/v1.0.0/bdedunova.apk"
-              download="bdedunova.apk"
-              className="relative z-10 flex items-center justify-center gap-2 px-6 sm:px-7 h-11 text-xs sm:text-sm font-semibold text-white bg-[#031d13]/90 hover:bg-[#05281a] backdrop-blur-xl rounded-[10px] transition-colors w-full sm:w-auto"
-            >
-              <Compass className="w-4 h-4 text-[#ecdcb9] shrink-0 transition-transform group-hover:rotate-45" />
-              <span>Download App</span>
-              <ArrowDown className="w-3.5 h-3.5 ml-1 transition-transform group-hover:translate-x-1" />
-            </a>
         </div>
 
         {/* Minimal Centered Story Progress Indicators & Chevrons */}
