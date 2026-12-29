@@ -10,6 +10,9 @@ import {
   Check,
   ExternalLink,
   Sparkles,
+  CheckCircle2,
+  XCircle,
+  Pencil,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { AuthUser } from "@/types/auth";
@@ -39,6 +42,7 @@ export default function AdminAppLinksManager({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<AppLink | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [busyId, setBusyId] = useState<string | null>(null);
   const isAdmin = user.role === "ADMIN" || user.role === "SUPER_ADMIN";
 
   const handleCopyUrl = (item: AppLink) => {
@@ -46,6 +50,38 @@ export default function AdminAppLinksManager({
     setCopiedId(item.id);
     appToast.success("Download URL copied to clipboard.");
     setTimeout(() => setCopiedId(null), 1800);
+  };
+
+  const handleMarkLatest = async (item: AppLink) => {
+    try {
+      setBusyId(item.id);
+      await appLinkService.updateAppLink(item.id, { isLatest: true });
+      appToast.success(`${item.versionName} marked as Latest release.`);
+      await fetchAppLinks();
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error ? err.message : "Failed to mark as latest";
+      appToast.error(msg);
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleToggleActive = async (item: AppLink) => {
+    try {
+      setBusyId(item.id);
+      await appLinkService.updateAppLink(item.id, { isActive: !item.isActive });
+      appToast.success(
+        `${item.versionName} is now ${!item.isActive ? "Active" : "Inactive"}.`
+      );
+      await fetchAppLinks();
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error ? err.message : "Failed to update status";
+      appToast.error(msg);
+    } finally {
+      setBusyId(null);
+    }
   };
 
   const fetchAppLinks = useCallback(async () => {
@@ -291,7 +327,25 @@ export default function AdminAppLinksManager({
                     </td>
 
                     <td className="py-3.5 px-4 whitespace-nowrap">
-                      <span>{item.isActive ? "Active" : "Inactive"}</span>
+                      <button
+                        type="button"
+                        disabled={busyId === item.id}
+                        onClick={() => handleToggleActive(item)}
+                        title="Click to toggle active status"
+                        className="cursor-pointer"
+                      >
+                        {item.isActive ? (
+                          <Badge className="bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 text-[11px] font-semibold gap-1">
+                            <CheckCircle2 className="w-3 h-3" />
+                            Active
+                          </Badge>
+                        ) : (
+                          <Badge className="bg-gray-100 text-gray-600 border border-gray-200 hover:bg-gray-200 text-[11px] font-semibold gap-1">
+                            <XCircle className="w-3 h-3" />
+                            Inactive
+                          </Badge>
+                        )}
+                      </button>
                     </td>
 
                     <td className="py-3.5 px-4 whitespace-nowrap text-[#5a6b62]">
@@ -303,7 +357,32 @@ export default function AdminAppLinksManager({
                     </td>
 
                     <td className="py-3.5 px-4 whitespace-nowrap text-right">
-                      <span className="text-[11px] text-[#5a6b62]">Actions</span>
+                      <div className="inline-flex items-center gap-1">
+                        {!item.isLatest && (
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            disabled={busyId === item.id}
+                            onClick={() => handleMarkLatest(item)}
+                            className="h-8 px-2.5 text-[11px] font-semibold rounded-lg border-[#c48b28]/40 text-[#c48b28] hover:bg-[#fef8ec] cursor-pointer"
+                          >
+                            Set Latest
+                          </Button>
+                        )}
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingItem(item);
+                            setIsModalOpen(true);
+                          }}
+                          title="Edit release"
+                          className="p-1.5 rounded-lg text-gray-500 hover:text-[#0a4b32] hover:bg-[#f0f7f3] transition-colors cursor-pointer"
+                        >
+                          <Pencil className="w-4 h-4" />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
