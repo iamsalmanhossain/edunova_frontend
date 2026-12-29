@@ -6,7 +6,9 @@ import { X, Smartphone, AlertCircle, Link as LinkIcon, Sparkles, CheckCircle2 } 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { AppLink } from "@/types/app-link";
+import { appLinkService } from "@/services/app-link.service";
+import { appToast } from "@/store/useToastStore";
+import { AppLink, CreateAppLinkPayload } from "@/types/app-link";
 
 interface AppLinkFormModalProps {
   isOpen: boolean;
@@ -79,9 +81,32 @@ export default function AppLinkFormModal({
 
   if (!isOpen) return null;
 
-  const onSubmit = async () => {
-    onSuccess();
-    onClose();
+  const onSubmit = async (values: AppLinkFormValues) => {
+    try {
+      setServerError(null);
+      const payload: CreateAppLinkPayload = {
+        versionName: values.versionName.trim(),
+        downloadUrl: values.downloadUrl.trim(),
+        platform: values.platform.trim() || "ANDROID",
+        releaseNotes: values.releaseNotes.trim() || undefined,
+        isLatest: Boolean(values.isLatest),
+        isActive: Boolean(values.isActive),
+      };
+
+      if (editingItem) {
+        await appLinkService.updateAppLink(editingItem.id, payload);
+        appToast.success("App link updated successfully.");
+      } else {
+        await appLinkService.createAppLink(payload);
+        appToast.success("New app link published successfully.");
+      }
+      onSuccess();
+      onClose();
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error ? err.message : "Failed to save app link record.";
+      setServerError(msg);
+    }
   };
 
   return (
