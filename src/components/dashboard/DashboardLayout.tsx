@@ -29,6 +29,7 @@ import {
   Code2,
   BookMarked,
   BarChart3,
+  Smartphone,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { authService } from "@/services/auth.service";
@@ -117,6 +118,7 @@ export default function DashboardLayout({
     { label: "About Institute", href: "/dashboard/admin/about", icon: Info },
     { label: "Campus & Facilities", href: "/dashboard/admin/campus", icon: Landmark },
     { label: "Developer Profile", href: "/dashboard/admin/developer", icon: Code2 },
+    { label: "App Links", href: "/dashboard/admin/app-links", icon: Smartphone },
     { label: "Teacher Management", href: "/dashboard/admin/teachers", icon: CheckCircle2 },
     { label: "Student Management", href: "/dashboard/admin/students", icon: Users },
     { label: "Departments & Subjects", href: "/dashboard/admin/departments", icon: Layers },
