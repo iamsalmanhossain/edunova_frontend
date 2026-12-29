@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Smartphone, Plus } from "lucide-react";
+import { Smartphone, Plus, Filter } from "lucide-react";
 import { AuthUser } from "@/types/auth";
 import { Button } from "@/components/ui/button";
 
@@ -12,6 +12,9 @@ interface AdminAppLinksManagerProps {
 export default function AdminAppLinksManager({
   user,
 }: AdminAppLinksManagerProps) {
+  const [platformFilter, setPlatformFilter] = useState<string>("ALL");
+  const [activeFilter, setActiveFilter] = useState<string>("ALL");
+  const [page, setPage] = useState(1);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const isAdmin = user.role === "ADMIN" || user.role === "SUPER_ADMIN";
 
@@ -48,6 +51,45 @@ export default function AdminAppLinksManager({
           <Plus className="w-4 h-4" />
           <span>Add App Link</span>
         </Button>
+      </div>
+
+      <div className="bg-white border border-[#dce3df] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0f1f17]">
+            <Filter className="w-3.5 h-3.5 text-[#0a4b32]" />
+            Filters:
+          </span>
+
+          <select
+            value={platformFilter}
+            onChange={(e) => {
+              setPlatformFilter(e.target.value);
+              setPage(1);
+            }}
+            className="h-9 px-3 rounded-xl border border-[#dce3df] bg-[#f7faf8] text-xs font-semibold text-[#0f1f17]"
+          >
+            <option value="ALL">All Platforms</option>
+            <option value="ANDROID">ANDROID</option>
+            <option value="IOS">IOS</option>
+          </select>
+
+          <select
+            value={activeFilter}
+            onChange={(e) => {
+              setActiveFilter(e.target.value);
+              setPage(1);
+            }}
+            className="h-9 px-3 rounded-xl border border-[#dce3df] bg-[#f7faf8] text-xs font-semibold text-[#0f1f17]"
+          >
+            <option value="ALL">All Statuses</option>
+            <option value="ACTIVE">Active Only</option>
+            <option value="INACTIVE">Inactive Only</option>
+          </select>
+        </div>
+
+        <span className="text-xs font-semibold text-[#5a6b62]">
+          Page {page}
+        </span>
       </div>
     </div>
   );
