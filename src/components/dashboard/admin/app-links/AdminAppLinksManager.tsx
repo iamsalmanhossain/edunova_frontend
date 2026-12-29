@@ -1,7 +1,17 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
-import { Smartphone, Plus, Filter, RefreshCw } from "lucide-react";
+import {
+  Smartphone,
+  Plus,
+  Filter,
+  RefreshCw,
+  Copy,
+  Check,
+  ExternalLink,
+  Sparkles,
+} from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { AuthUser } from "@/types/auth";
 import { AppLink } from "@/types/app-link";
 import { appLinkService } from "@/services/app-link.service";
@@ -27,7 +37,16 @@ export default function AdminAppLinksManager({
     totalPages: 1,
   });
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingItem, setEditingItem] = useState<AppLink | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
   const isAdmin = user.role === "ADMIN" || user.role === "SUPER_ADMIN";
+
+  const handleCopyUrl = (item: AppLink) => {
+    navigator.clipboard.writeText(item.downloadUrl);
+    setCopiedId(item.id);
+    appToast.success("Download URL copied to clipboard.");
+    setTimeout(() => setCopiedId(null), 1800);
+  };
 
   const fetchAppLinks = useCallback(async () => {
     try {
@@ -192,7 +211,105 @@ export default function AdminAppLinksManager({
             </p>
           </div>
         ) : (
-          <div className="p-4 text-xs text-[#5a6b62]">{items.length} releases loaded</div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-[#f7faf8] border-b border-[#e2e8e4] text-[11px] font-bold uppercase tracking-wider text-[#5a6b62]">
+                  <th className="py-3.5 px-4">Version &amp; Platform</th>
+                  <th className="py-3.5 px-4">Download URL</th>
+                  <th className="py-3.5 px-4">Release Notes</th>
+                  <th className="py-3.5 px-4">Status</th>
+                  <th className="py-3.5 px-4">Updated</th>
+                  <th className="py-3.5 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#eef2ef] text-xs">
+                {items.map((item) => (
+                  <tr
+                    key={item.id}
+                    className="hover:bg-[#f7faf8]/60 transition-colors"
+                  >
+                    <td className="py-3.5 px-4 whitespace-nowrap">
+                      <div className="flex items-center gap-2">
+                        <span className="font-extrabold text-[#0f1f17]">
+                          {item.versionName}
+                        </span>
+                        <Badge
+                          variant="outline"
+                          className="text-[10px] font-semibold border-[#dce3df] text-[#3c4e45]"
+                        >
+                          {item.platform}
+                        </Badge>
+                        {item.isLatest && (
+                          <Badge className="bg-[#fef8ec] text-[#c48b28] border border-[#c48b28]/30 hover:bg-[#fef8ec] text-[10px] font-bold gap-1">
+                            <Sparkles className="w-3 h-3" />
+                            Latest
+                          </Badge>
+                        )}
+                      </div>
+                    </td>
+
+                    <td className="py-3.5 px-4 max-w-[260px]">
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className="truncate text-[#3c4e45] font-mono text-[11px]"
+                          title={item.downloadUrl}
+                        >
+                          {item.downloadUrl}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleCopyUrl(item)}
+                          title="Copy URL"
+                          className="p-1 rounded-md hover:bg-[#eef4f0] text-[#5a6b62] hover:text-[#0a4b32] shrink-0 cursor-pointer"
+                        >
+                          {copiedId === item.id ? (
+                            <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          ) : (
+                            <Copy className="w-3.5 h-3.5" />
+                          )}
+                        </button>
+                        <a
+                          href={item.downloadUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="Open URL"
+                          className="p-1 rounded-md hover:bg-[#eef4f0] text-[#5a6b62] hover:text-[#0a4b32] shrink-0"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
+                    </td>
+
+                    <td className="py-3.5 px-4 max-w-[220px]">
+                      <p
+                        className="text-[#5a6b62] line-clamp-2"
+                        title={item.releaseNotes || ""}
+                      >
+                        {item.releaseNotes || "—"}
+                      </p>
+                    </td>
+
+                    <td className="py-3.5 px-4 whitespace-nowrap">
+                      <span>{item.isActive ? "Active" : "Inactive"}</span>
+                    </td>
+
+                    <td className="py-3.5 px-4 whitespace-nowrap text-[#5a6b62]">
+                      {new Date(item.updatedAt).toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                      })}
+                    </td>
+
+                    <td className="py-3.5 px-4 whitespace-nowrap text-right">
+                      <span className="text-[11px] text-[#5a6b62]">Actions</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>
