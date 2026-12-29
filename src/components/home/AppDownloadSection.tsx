@@ -2,8 +2,17 @@
 
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Smartphone, CheckCircle2 } from "lucide-react";
+import {
+  Smartphone,
+  CheckCircle2,
+  Download,
+  ShieldCheck,
+  Sparkles,
+  FileText,
+  ExternalLink,
+} from "lucide-react";
 import Container from "@/components/shared/Container";
+import { Badge } from "@/components/ui/badge";
 import { appLinkService } from "@/services/app-link.service";
 import { AppLink } from "@/types/app-link";
 
@@ -103,8 +112,61 @@ export default function AppDownloadSection() {
                   <div className="h-12 w-full rounded-xl bg-[#c48b28]/40" />
                 </div>
               ) : appLink ? (
-                <div className="rounded-2xl bg-white/10 border border-white/20 p-5 sm:p-6 backdrop-blur-md shadow-xl">
-                  <p className="text-sm font-bold text-white">{appLink.versionName}</p>
+                <div className="rounded-2xl bg-white/10 border border-white/20 p-5 sm:p-6 backdrop-blur-md shadow-xl space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <Badge className="bg-[#c48b28] text-white border-none hover:bg-[#c48b28] font-bold text-xs px-2.5 py-0.5">
+                        {appLink.versionName}
+                      </Badge>
+                      <Badge
+                        variant="outline"
+                        className="border-emerald-300/40 bg-emerald-500/15 text-emerald-100 text-[11px] font-semibold"
+                      >
+                        {appLink.platform || "ANDROID"}
+                      </Badge>
+                    </div>
+
+                    {appLink.isLatest && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#ecdcb9]">
+                        <Sparkles className="w-3.5 h-3.5" />
+                        Latest Release
+                      </span>
+                    )}
+                  </div>
+
+                  <div>
+                    <h3 className="text-base sm:text-lg font-bold text-white">
+                      bdEduNova Android APK
+                    </h3>
+                    <p className="text-xs text-white/70 mt-0.5 flex items-center gap-1.5">
+                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+                      <span>Verified institutional build • Ready to install</span>
+                    </p>
+                  </div>
+
+                  {appLink.releaseNotes && (
+                    <div className="rounded-xl bg-black/20 border border-white/10 p-3.5 space-y-1">
+                      <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#ecdcb9]">
+                        <FileText className="w-3.5 h-3.5" />
+                        <span>Release Notes</span>
+                      </div>
+                      <p className="text-xs text-white/85 leading-relaxed whitespace-pre-line">
+                        {appLink.releaseNotes}
+                      </p>
+                    </div>
+                  )}
+
+                  <a
+                    href={appLink.downloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    download
+                    className="w-full h-12 rounded-xl bg-[#c48b28] hover:bg-[#b07b22] text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-black/25 transition-all active:scale-[0.98]"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Download App ({appLink.versionName})</span>
+                    <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+                  </a>
                 </div>
               ) : null}
             </div>
