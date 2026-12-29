@@ -1,9 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Smartphone, CheckCircle2 } from "lucide-react";
 import Container from "@/components/shared/Container";
+import { appLinkService } from "@/services/app-link.service";
+import { AppLink } from "@/types/app-link";
 
 const APP_HIGHLIGHTS = [
   "Instant Class Routine & Attendance Alerts",
@@ -13,6 +15,34 @@ const APP_HIGHLIGHTS = [
 ];
 
 export default function AppDownloadSection() {
+  const [appLink, setAppLink] = useState<AppLink | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let mounted = true;
+    async function loadLatest() {
+      try {
+        setLoading(true);
+        const latest = await appLinkService.getLatestAppLink("ANDROID");
+        if (mounted) {
+          setAppLink(latest);
+        }
+      } catch {
+        if (mounted) {
+          setAppLink(null);
+        }
+      } finally {
+        if (mounted) {
+          setLoading(false);
+        }
+      }
+    }
+    loadLatest();
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
   return (
     <section
       id="app-download"
@@ -59,6 +89,24 @@ export default function AppDownloadSection() {
                   </div>
                 ))}
               </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              {loading ? (
+                <div className="rounded-2xl bg-white/10 border border-white/15 p-6 space-y-4 animate-pulse backdrop-blur-md">
+                  <div className="flex items-center justify-between">
+                    <div className="h-6 w-24 rounded-full bg-white/20" />
+                    <div className="h-6 w-20 rounded-full bg-white/20" />
+                  </div>
+                  <div className="h-5 w-3/4 rounded bg-white/20" />
+                  <div className="h-14 w-full rounded-xl bg-white/15" />
+                  <div className="h-12 w-full rounded-xl bg-[#c48b28]/40" />
+                </div>
+              ) : appLink ? (
+                <div className="rounded-2xl bg-white/10 border border-white/20 p-5 sm:p-6 backdrop-blur-md shadow-xl">
+                  <p className="text-sm font-bold text-white">{appLink.versionName}</p>
+                </div>
+              ) : null}
             </div>
           </div>
         </motion.div>
