@@ -16,6 +16,8 @@ import {
   Trash2,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import Pagination from "@/components/ui/pagination";
+import AppLinkFormModal from "./AppLinkFormModal";
 import { AuthUser } from "@/types/auth";
 import { AppLink } from "@/types/app-link";
 import { appLinkService } from "@/services/app-link.service";
@@ -178,7 +180,7 @@ export default function AdminAppLinksManager({
   }
 
   return (
-    <div className="space-y-5 max-w-7xl mx-auto pb-12" data-modal={isModalOpen}>
+    <div className="space-y-5 max-w-7xl mx-auto pb-12">
       <div className="bg-white border border-[#dce3df] rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start sm:items-center gap-3.5">
           <div className="w-12 h-12 rounded-2xl bg-[#0a4b32] text-white flex items-center justify-center shadow-sm shrink-0">
@@ -206,7 +208,10 @@ export default function AdminAppLinksManager({
           </Button>
           <Button
             type="button"
-            onClick={() => setIsModalOpen(true)}
+            onClick={() => {
+              setEditingItem(null);
+              setIsModalOpen(true);
+            }}
             className="h-10 px-4 rounded-xl bg-[#0a4b32] hover:bg-[#073825] text-white text-xs font-bold gap-1.5 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
@@ -426,6 +431,28 @@ export default function AdminAppLinksManager({
           </div>
         )}
       </div>
+
+      {meta.totalPages > 1 && (
+        <Pagination
+          currentPage={meta.page}
+          totalPages={meta.totalPages}
+          totalItems={meta.total}
+          pageSize={meta.limit}
+          onPageChange={(p) => setPage(p)}
+          itemLabel="app releases"
+          className="rounded-2xl border border-[#dce3df]"
+        />
+      )}
+
+      <AppLinkFormModal
+        isOpen={isModalOpen}
+        onClose={() => {
+          setIsModalOpen(false);
+          setEditingItem(null);
+        }}
+        editingItem={editingItem}
+        onSuccess={fetchAppLinks}
+      />
     </div>
   );
 }
